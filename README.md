@@ -1,5 +1,7 @@
 # Cubic Poisson Geometry, Balanced-Cut Controllability Obstructions, and Stochastic Leaf Confinement in Asymmetric Network Dynamics
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25548846-blue.svg)](https://doi.org/10.5281/zenodo.25548846) · Originally published 2026-12-23 ([10.5281/zenodo.25548847](https://doi.org/10.5281/zenodo.25548847))
+
 *Tavis Rudd · December 2026*
 
 - [Manuscript (PDF)](https://tavisrudd.github.io/poisson-balance-control/main.pdf) · [LaTeX source](main.tex) · [Verification suite](verification/README.md)
@@ -34,6 +36,10 @@ make check
 ## AI assistance
 
 This project was developed with extensive assistance from OpenAI Codex and Anthropic Claude. Under the author's direction, the systems assisted with proof exploration, literature research, exact computation, verification, and manuscript drafting and revision. The author checked the resulting arguments, computations, code, and cited sources, reviewed and edited all AI-assisted material, and assumes responsibility for all content.
+
+## Citation
+
+Tavis Rudd, *Cubic Poisson Geometry, Balanced-Cut Controllability Obstructions, and Stochastic Leaf Confinement in Asymmetric Network Dynamics*, December 2026. DOI: [10.5281/zenodo.25548846](https://doi.org/10.5281/zenodo.25548846).
 
 ## License
 
