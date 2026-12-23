@@ -27,12 +27,12 @@ checks:
 1. `[1/5]` **Cubic Poisson bracket, Jacobi identity, and Casimir rank:**
    Verifies the coordinate and anticommutator trace formulas to $< 10^{-14}$,
    the Jacobi identity at $n = 4$ to $< 10^{-8}$, exact $\mathbb{Q}$-rank
-   witnesses at $n = 4$ ($\operatorname{rank}\Pi(X_4) = 6$,
+   witnesses at $n = 4$ ($\mathrm{rank}\,\Pi(X_4) = 6$,
    $\dim\mathcal{D}_{X_4} = 7$, all $8$ linear-relation coefficients nonzero,
-   and avoided-cut ratio Jacobian rank $3$ for $S = \{(1,2)\}$) and $n = 6$
+   and avoided-cut ratio Jacobian rank $3$ for $S = \lbrace(1,2)\rbrace$) and $n = 6$
    (avoided-cut ratio Jacobian ranks $9, 7, 3$ for out-star, $2$-path, and
    $3$-path), the generic ranks
-   $(\dim\mathcal{D}_X, \operatorname{rank}\Pi) = (6,6), (7,6), (10,10), (12,12)$
+   $(\dim\mathcal{D}_X, \mathrm{rank}\,\Pi) = (6,6), (7,6), (10,10), (12,12)$
    for $n = 3, 4, 5, 6$, and numerical projective bipartition-determinant
    Casimir Jacobian ranks $5, 18, 40$ at $n = 4, 6, 8$.
 2. `[2/5]` **Single-edge involutive closure $\mathcal{D}^{(1,2)}$:**
