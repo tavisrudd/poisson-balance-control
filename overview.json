@@ -1,0 +1,88 @@
+{
+ "context": "In [Rudd (2026)](source:hamiltonian), the autonomous pure-influence ODE \\(\\dot X = \\off(X^2)\\) of [Cisneros-Velarde et al. (2021)](source:cfpb) was shown to admit a global canonical \\(n\\)-DOF Hamiltonian semi-conjugacy. Here we develop the intrinsic [cubic anticommutator Poisson geometry](term:cubic-poisson) on \\(V = \\{X_{ii}=0\\}\\), prove an exact [balanced-cut controllability obstruction](term:balanced-cut) and \\((2n+4)\\)-dimensional single-edge closure for controlled networks, establish an Itô–Stratonovich leaf-confinement dichotomy for diagonal vs. transverse noise, and construct explicit separable symplectic integrators in \\(2n\\) variables.",
+ "figure": {
+  "title": "Explore the cubic Poisson rank, balanced-cut obstructions, SDE confinement, and symplectic splitting",
+  "text": "Switch between the cubic Poisson rank across dimensions, the balanced-cut controllability explorer at \\(n = 6\\), the Itô–Stratonovich diagonal vs. transverse noise dichotomy, and the explicit separable Yoshida-4 vs. ambient RK4 benchmark."
+ },
+ "results": [
+  [
+   "thm:cubic-poisson",
+   "Global anticommutator cubic Poisson structure and infinite-dimensional Lie-algebra closure."
+  ],
+  [
+   "thm:controllability-obstructions",
+   "Diagonal confinement, balanced-cut controllability obstructions, and (2n+4)-dimensional single-edge involutive closure."
+  ],
+  [
+   "thm:stochastic-confinement",
+   "Both Itô and Stratonovich independent diagonal noise preserve every regular 2n-dimensional symplectic leaf for n ≥ 5 (and every 7-dimensional D-leaf at n = 4) almost surely up to exit from the regular locus or explosion."
+  ],
+  [
+   "prop:separable-symplectic",
+   "Explicit separable Störmer–Verlet and Yoshida-4 symplectic integrators conserving Casimirs to machine precision."
+  ]
+ ],
+ "matters": [
+  "Even arbitrary time-varying diagonal influence rates and agent scalings cannot move an asymmetric network between its regular leaves (dimension 2n for n ≥ 5; at most 7 at n = 4), and no single edge control can restore controllability for n ≥ 4. Restoring full N-dimensional accessibility requires hitting all but at most one balanced cut (c(S) ≤ 1), while crossing the separating zero-determinant hypersurface to reach structural balance in finite time requires hitting every balanced cut (c(S) = 0); in the stochastic setting, only transverse off-diagonal noise breaks leaf confinement."
+ ],
+ "related": [
+  {
+   "paper": "hamiltonian-foliation-asymmetric-balance",
+   "relation": "Global canonical n-DOF Hamiltonian semi-conjugacy and all-even-n KAM refutation of CFPB Conjecture 1(i)."
+  },
+  {
+   "paper": "stochastic-collapse-social-balance",
+   "relation": "Transverse multiplicative triad noise breaks leaf confinement and drives collapse to single-triangle social isolates."
+  },
+  {
+   "paper": "asymmetric-pure-influence-balance",
+   "relation": "The n = 4 refutation on the 6-dimensional reduced determinant level sets M_c."
+  }
+ ],
+ "sources": {
+  "cfpb": {
+   "url": "https://doi.org/10.1109/TAC.2020.3018435",
+   "title": "Structural Balance via Gradient Flows Over Signed Graphs",
+   "citation": "P. Cisneros-Velarde, N. E. Friedkin, A. V. Proskurnikov, F. Bullo, IEEE TAC 66(7) (2021), 3169–3183",
+   "text": "Introduces the zero-diagonal pure-influence model dX/dt = off(X^2) on signed networks."
+  },
+  "hamiltonian": {
+   "url": "https://doi.org/10.5281/zenodo.25545956",
+   "title": "Global Canonical Hamiltonian Foliation and Positive-Measure Quasi-Periodicity in Asymmetric Structural Balance",
+   "citation": "T. Rudd, Zenodo preprint (2026), DOI 10.5281/zenodo.25545956",
+   "text": "Establishes the global n-DOF canonical Hamiltonian semi-conjugacy and positive-measure KAM tori for all even n ≥ 4."
+  }
+ },
+ "terms": {
+  "cubic-poisson": {
+   "title": "Intrinsic cubic anticommutator Poisson bivector",
+   "text": "The global homogeneous cubic polynomial bivector \\(\\Pi(X) = \\frac{1}{2}\\sum_{k=1}^n W_k(X)\\wedge V_k(X)\\) on \\(V = \\{X_{ii}=0\\}\\), with anticommutator trace form \\(\\Pi(df,dg) = \\frac{1}{2}\\tr(\\diag(X\\,df\\,X)(X\\,dg + dg\\,X) - (f\\leftrightarrow g))\\) and generic rank \\(2n\\) for \\(n \\ge 5\\) (rank \\(6\\) at \\(n=3,4\\)).",
+   "pictures": [
+    {
+     "image": "terms/cubic-poisson.svg",
+     "alt": "Schematic showing the cubic Poisson manifold V foliated into 2n-dimensional symplectic leaves labeled by n(n-3) Casimir invariants",
+     "caption": "Regular symplectic foliation of \\((V^{\\mathrm{reg}}, \\Pi)\\) into \\(2n\\)-dimensional leaves of codimension \\(n(n-3)\\) for \\(n \\ge 5\\) (at \\(n=4\\), \\(\\dim\\mathcal{D}=7\\) and \\(\\rk\\Pi=6\\))."
+    }
+   ],
+   "more": {
+    "text": "Poisson manifold on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Poisson_manifold"
+   }
+  },
+  "balanced-cut": {
+   "title": "Balanced-cut controllability obstruction",
+   "text": "For even \\(n = 2m\\), any balanced bipartition \\(I \\sqcup J\\) with no controlled edge in \\(S\\) directed from \\(I\\) to \\(J\\) has its determinant \\(\\det(X_{IJ})\\) annihilated by \\(S\\). Every ratio \\(\\det(X_{I_1 J_1})/\\det(X_{I_2 J_2})\\) among avoided cuts is an exact global invariant, making \\(c(S) \\le 1\\) necessary for controllability.",
+   "pictures": [
+    {
+     "image": "terms/balanced-cut.svg",
+     "alt": "A balanced bipartition I and J of 6 vertices with no controlled edge crossing from I to J",
+     "caption": "An avoided balanced cut \\((I \\times J) \\cap S = \\emptyset\\) creates an exact controllability invariant."
+    }
+   ],
+   "more": {
+    "text": "Nonlinear control on Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Nonlinear_control"
+   }
+  }
+ }
+}

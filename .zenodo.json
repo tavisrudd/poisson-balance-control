@@ -1,0 +1,23 @@
+{
+  "title": "Cubic Poisson Geometry, Balanced-Cut Controllability Obstructions, and Stochastic Leaf Confinement in Asymmetric Network Dynamics",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "We develop the intrinsic cubic Poisson geometry, nonlinear controllability theory, stochastic leaf-confinement dichotomy, and explicit separable symplectic integration of asymmetric pure-influence structural balance dynamics dX/dt = off(X D(t) X) + L(t)X + XL(t) + sum u_{ij}(t) E_{ij} on real zero-diagonal n x n matrices. We establish the anticommutator trace cubic Poisson bracket Pi, prove an infinite-dimensional Lie-algebra closure for n >= 3, prove a balanced-cut controllability obstruction and (2n+4)-dimensional single-edge involutive closure, prove that for n >= 5 both Ito and Stratonovich independent diagonal noise preserve regular symplectic leaves almost surely up to exit from V^reg or explosion (and 7D D-leaves at n = 4), and benchmark explicit separable Stormer-Verlet and Yoshida symplectic integrators in 2n variables.",
+  "creators": [
+    {
+      "name": "Rudd, Tavis"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "language": "eng",
+  "keywords": [
+    "Poisson geometry",
+    "nonlinear controllability",
+    "structural balance",
+    "symplectic foliation",
+    "stochastic differential equations",
+    "symplectic integration",
+    "signed networks"
+  ],
+  "notes": "MSC 2020: 53D17, 93B05, 60H10, 37M15, 91D30."
+}

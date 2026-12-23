@@ -1,0 +1,423 @@
+% paper-start (Abstract)
+\ReaderSymbol{paper-start}{n}
+  {Network size}{Integer}
+  {The number of agents (matrix dimension), an integer $n \ge 2$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{N}
+  {Ambient dimension}{Integer}
+  {The dimension $N = n(n-1)$ of the zero-diagonal matrix space $V \cong \R^N$.}
+  {}
+  {eq:ambient-space}
+\ReaderSymbol{paper-start}{V}
+  {Zero-diagonal matrix space}{Vector space}
+  {The real vector space $\{X \in \R^{n\times n} : X_{ii} = 0 \text{ for all } i\}$ of signed appraisal matrices without self-loops.}
+  {}
+  {eq:ambient-space}
+\ReaderSymbol{paper-start}{X}
+  {Appraisal matrix}{Matrix}
+  {A real $n\times n$ zero-diagonal matrix $X \in V$ whose entry $X_{ij}$ ($i \ne j$) records agent $i$'s appraisal of agent $j$.}
+  {}
+  {eq:controlled-ode}
+\ReaderAlias{paper-start}{X}{X(t),X(0),X_0,X_{ij},X_{IJ},X_{ab},X_{cd},X_k}
+\ReaderSymbol{paper-start}{\off}
+  {Off-diagonal projection}{Linear operator}
+  {The projection $\off(M) = M - \diag(M_{11},\dots,M_{nn})$ zeroing the diagonal of an $n\times n$ matrix.}
+  {}
+  {sec:intro}
+\ReaderSymbol{paper-start}{D(t)}
+  {Diagonal influence-rate control}{Diagonal matrix}
+  {Time-varying diagonal matrix $D(t) = \diag(d_1(t),\dots,d_n(t))$ of heterogeneous agent influence rates.}
+  {}
+  {eq:controlled-ode}
+\ReaderSymbol{paper-start}{L(t)}
+  {Diagonal scaling control}{Diagonal matrix}
+  {Time-varying diagonal matrix $L(t) = \diag(\ell_1(t),\dots,\ell_n(t))$ of agent-specific multiplicative scalings.}
+  {}
+  {eq:controlled-ode}
+\ReaderSymbol{paper-start}{S}
+  {Directed edge-control graph}{Edge set}
+  {A subset $S \subset \{(i,j) : 1 \le i \ne j \le n\}$ of directed pairwise edges equipped with scalar controls $u_{ij}(t)$.}
+  {}
+  {eq:controlled-ode}
+\ReaderSymbol{paper-start}{u_{ij}(t)}
+  {Edge control input}{Scalar control}
+  {Time-varying scalar control actuating the directed edge matrix unit $E_{ij}$ for $(i,j) \in S$.}
+  {}
+  {eq:controlled-ode}
+\ReaderSymbol{paper-start}{E_{ij}}
+  {Matrix unit}{Matrix}
+  {The $n\times n$ elementary matrix with $1$ in entry $(i,j)$ and $0$ elsewhere.}
+  {}
+  {eq:controlled-ode}
+\ReaderAlias{paper-start}{E_{ij}}{E_{12},E_{ii},E_{kk}}
+\ReaderSymbol{paper-start}{V_i}
+  {Diagonal scaling vector field}{Vector field}
+  {The linear vector field $V_i(X) = E_{ii} X + X E_{ii}$ scaling row $i$ and column $i$ of $X$.}
+  {}
+  {eq:vw-fields}
+\ReaderAlias{paper-start}{V_i}{V_k,V_j,V_i(X),V_k(X),V_1,V_n}
+\ReaderSymbol{paper-start}{W_i}
+  {Quadratic influence vector field}{Vector field}
+  {The quadratic vector field $W_i(X) = \off(X E_{ii} X)$ representing agent $i$'s pure-influence contribution.}
+  {}
+  {eq:vw-fields}
+\ReaderAlias{paper-start}{W_i}{W_k,W_j,W_i(X),W_k(X),W_1,W_n}
+\ReaderSymbol{paper-start}{\Pi}
+  {Cubic anticommutator Poisson bivector}{Bivector field}
+  {The global homogeneous cubic polynomial Poisson bivector $\Pi(X) = \frac{1}{2}\sum_{k=1}^n W_k(X)\wedge V_k(X)$ on $V$.}
+  {}
+  {eq:pi-def}
+\ReaderAlias{paper-start}{\Pi}{\Pi(X)}
+\ReaderSymbol{paper-start}{\mathcal{D}}
+  {Involutive leaf distribution}{Distribution}
+  {The real-analytic involutive distribution $\mathcal{D}_X = \operatorname{span}\{V_i(X), W_i(X) : 1 \le i \le n\}$, tangent to the $2n$-dimensional symplectic leaves on $V^{\mathrm{reg}}$ ($n \ge 5$) and spanning $7$-dimensional leaves generically at $n = 4$.}
+  {}
+  {thm:cubic-poisson}
+\ReaderAlias{paper-start}{\mathcal{D}}{\mathcal{D}_X,\mathcal{D}_{X_0}}
+\ReaderSymbol{paper-start}{\gl_n}
+  {General linear Lie algebra}{Lie algebra}
+  {The Lie algebra $\gl_n$ of all $n\times n$ matrices under the matrix commutator.}
+  {}
+  {sec:lit}
+\ReaderSymbol{paper-start}{m}
+  {Half-dimension parameter}{Integer}
+  {Half of an even network size $n = 2m \ge 4$.}
+  {}
+  {thm:controllability-obstructions}
+\ReaderSymbol{paper-start}{\mathcal{D}^{(i,j)}}
+  {Single-edge involutive closure}{Distribution}
+  {The strictly involutive distribution $\mathcal{D} + \operatorname{span}\{E_{ij}, \off(XE_{ij}), \off(E_{ij}X), \off(XE_{ij}X)\}$ of rank at most $2n + 4$ ($9$ at $n=4$).}
+  {}
+  {eq:single-edge-dist}
+\ReaderAlias{paper-start}{\mathcal{D}^{(i,j)}}{\mathcal{D}^{(1,2)},\mathcal{D}^{(i,j)}_X}
+\ReaderSymbol{paper-start}{U}
+  {Generic dense control matrix}{Matrix}
+  {A generic zero-diagonal matrix $U \in V$ used as a single dense actuator $u(t)U$ hitting all balanced cuts.}
+  {}
+  {sec:control}
+\ReaderSymbol{paper-start}{H_A}
+  {Separable leaf Hamiltonian}{Real-analytic function}
+  {The canonical $n$-DOF Hamiltonian $H_A(\theta,\rho) = T(\rho) + U_A(\theta)$ on $\Omega_A$, separable in $\rho$ and $\theta$.}
+  {}
+  {eq:sep-H}
+\ReaderSymbol{paper-start}{T(\rho)}
+  {Logarithmic kinetic energy}{Real-analytic function}
+  {The momentum-only part $T(\rho) = -\sum_{i=1}^n \log\rho_i$ of the separable Hamiltonian $H_A$.}
+  {}
+  {eq:sep-H}
+\ReaderSymbol{paper-start}{U_A(\theta)}
+  {Determinant potential energy}{Real-analytic function}
+  {The angle-only part $U_A(\theta) = -2\log|\det(C(\theta)A + S(\theta))|$ of the separable Hamiltonian $H_A$.}
+  {}
+  {eq:sep-H}
+\ReaderAlias{paper-start}{U_A(\theta)}{U_A}
+\ReaderSymbol{paper-start}{\theta}
+  {Canonical angle vector}{Vector}
+  {Canonical angle coordinates $\theta = (\theta_1,\dots,\theta_n) \in (\R/2\pi\Z)^n$ on the leaf phase space $\Omega_A$.}
+  {}
+  {prop:separable-symplectic}
+\ReaderAlias{paper-start}{\theta}{\theta_i,\theta_1,\theta_n,\theta_k}
+\ReaderSymbol{paper-start}{\rho}
+  {Canonical momentum vector}{Vector}
+  {Canonical positive momentum coordinates $\rho = (\rho_1,\dots,\rho_n) \in \R_{>0}^n$ on the leaf phase space $\Omega_A$.}
+  {}
+  {prop:separable-symplectic}
+\ReaderAlias{paper-start}{\rho}{\rho_i,\rho_k,\rho^{-1}}
+
+% sec:intro
+\ReaderUse{sec:intro}{paper-start}{n}
+\ReaderUse{sec:intro}{paper-start}{N}
+\ReaderUse{sec:intro}{paper-start}{m}
+\ReaderUse{sec:intro}{paper-start}{V}
+\ReaderUse{sec:intro}{paper-start}{X}
+\ReaderUse{sec:intro}{paper-start}{\off}
+\ReaderUse{sec:intro}{paper-start}{D(t)}
+\ReaderUse{sec:intro}{paper-start}{L(t)}
+\ReaderUse{sec:intro}{paper-start}{S}
+\ReaderUse{sec:intro}{paper-start}{u_{ij}(t)}
+\ReaderUse{sec:intro}{paper-start}{E_{ij}}
+\ReaderUse{sec:intro}{paper-start}{V_i}
+\ReaderUse{sec:intro}{paper-start}{W_i}
+\ReaderUse{sec:intro}{paper-start}{\Pi}
+\ReaderUse{sec:intro}{paper-start}{\mathcal{D}}
+\ReaderUse{sec:intro}{paper-start}{\gl_n}
+\ReaderUse{sec:intro}{paper-start}{\mathcal{D}^{(i,j)}}
+\ReaderUse{sec:intro}{paper-start}{H_A}
+\ReaderUse{sec:intro}{paper-start}{T(\rho)}
+\ReaderUse{sec:intro}{paper-start}{U_A(\theta)}
+\ReaderUse{sec:intro}{paper-start}{\theta}
+\ReaderUse{sec:intro}{paper-start}{\rho}
+\ReaderSymbol{sec:intro}{\diag}
+  {Diagonal matrix operator}{Map}
+  {Constructs a diagonal matrix from entries or extracts the diagonal part of a square matrix.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\Phi_A}
+  {Canonical semi-conjugacy}{Smooth map}
+  {The real-analytic Poisson map $\Phi_A : (\Omega_A, \omega) \to (V, \Pi)$ pushing canonical flows into $\dot X = \off(X^2)$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{\Omega_A}
+  {Canonical leaf phase space}{Open manifold}
+  {The open canonical domain $\{(\theta,\rho) \in (\R/2\pi\Z)^n \times \R_{>0}^n : \det(C(\theta)A + S(\theta)) \ne 0\}$.}
+  {}
+  {prop:separable-symplectic}
+\ReaderSymbol{sec:intro}{\omega}
+  {Standard Darboux form}{Symplectic 2-form}
+  {The canonical symplectic form $\omega = \sum_{i=1}^n d\theta_i \wedge d\rho_i$ on $\Omega_A$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:main-results}{A}
+  {Leaf parameter matrix}{Invertible matrix}
+  {A fixed invertible matrix $A \in \GL_n(\R)$ parametrizing a canonical Hamiltonian leaf $\Phi_A(\Omega_A) \subset V$.}
+  {}
+  {prop:separable-symplectic}
+\ReaderSymbol{sec:intro}{V^{\mathrm{reg}}}
+  {Regular foliation locus}{Zariski-open set}
+  {The Zariski-open locus $\{X \in V : \dim\mathcal{D}_X = 2n\}$ (dense in $V$ for all $n \ge 3, n \ne 4$) where $\mathcal{D}$ integrates to a regular $2n$-dimensional symplectic foliation.}
+  {}
+  {thm:cubic-poisson}
+\ReaderSymbol{sec:intro}{\mathcal{B}_0(S)}
+  {Avoided balanced bipartitions}{Set}
+  {The set of balanced bipartitions $(I, J)$ of $\{1,\dots,2m\}$ having no controlled edge of $S$ directed from $I$ to $J$.}
+  {}
+  {eq:avoid-cuts}
+\ReaderSymbol{sec:intro}{c(S)}
+  {Avoided balanced-cut count}{Nonnegative integer}
+  {The number $|\mathcal{B}_0(S)|$ of balanced directed cuts avoided by the edge-control set $S$.}
+  {}
+  {eq:avoid-cuts}
+\ReaderSymbol{sec:intro}{R_{I_1 J_1, I_2 J_2}}
+  {Bipartition-determinant ratio}{Rational function}
+  {The rational invariant $\det(X_{I_1 J_1})/\det(X_{I_2 J_2})$ associated with two avoided balanced bipartitions $(I_1, J_1), (I_2, J_2) \in \mathcal{B}_0(S)$.}
+  {}
+  {eq:cut-invariant}
+\ReaderAlias{sec:intro}{R_{I_1 J_1, I_2 J_2}}{R_{I_1 J_1, I_2 J_2}(X)}
+\ReaderSymbol{sec:intro}{B_k}
+  {Scaling Brownian motion}{Stochastic process}
+  {Independent standard Brownian motion driving the diagonal scaling field $V_k(X)$ in the Itô SDE.}
+  {}
+  {eq:diag-sde}
+\ReaderAlias{sec:intro}{B_k}{B_n}
+\ReaderSymbol{sec:intro}{\tilde B_k}
+  {Influence-rate Brownian motion}{Stochastic process}
+  {Independent standard Brownian motion driving the quadratic influence field $W_k(X)$ in the Itô SDE.}
+  {}
+  {eq:diag-sde}
+\ReaderAlias{sec:intro}{\tilde B_k}{\tilde B_1,\tilde B_n}
+\ReaderSymbol{sec:intro}{\sigma_k}
+  {Scaling noise amplitude}{Adapted process}
+  {Locally bounded adapted volatility multiplying $V_k(X)\,dB_k$ in the diagonal SDE.}
+  {}
+  {eq:diag-sde}
+\ReaderAlias{sec:intro}{\sigma_k}{\sigma_k(t)}
+\ReaderSymbol{sec:intro}{\tau_k}
+  {Influence-rate noise amplitude}{Adapted process}
+  {Locally bounded adapted volatility multiplying $W_k(X)\,d\tilde B_k$ in the diagonal SDE.}
+  {}
+  {eq:diag-sde}
+\ReaderAlias{sec:intro}{\tau_k}{\tau_k(t)}
+\ReaderSymbol{sec:intro}{\mathcal{L}_{X(0)}}
+  {Initial maximal leaf}{Immersed submanifold}
+  {The unique maximal integral manifold of $\mathcal{D}$ through $X(0)$ (a $2n$-dimensional symplectic leaf of $\Pi$ on $V^{\mathrm{reg}}$ for $n \ge 5$, and a $7$-dimensional $\mathcal{D}$-leaf generically at $n = 4$).}
+  {}
+  {thm:stochastic-confinement}
+\ReaderAlias{sec:intro}{\mathcal{L}_{X(0)}}{\mathcal{L}_{X_0}}
+\ReaderSymbol{sec:intro}{\tau_{\mathrm{reg}}}
+  {Regular-locus exit time}{Stopping time}
+  {The first exit time of $X(t)$ from the regular foliation locus $V^{\mathrm{reg}}$.}
+  {}
+  {thm:stochastic-confinement}
+\ReaderSymbol{sec:intro}{C(\theta)}
+  {Diagonal cosine matrix}{Diagonal matrix}
+  {The $n\times n$ diagonal matrix $\diag(\cos\theta_1,\dots,\cos\theta_n)$.}
+  {}
+  {prop:separable-symplectic}
+\ReaderSymbol{sec:intro}{S(\theta)}
+  {Diagonal sine matrix}{Diagonal matrix}
+  {The $n\times n$ diagonal matrix $\diag(\sin\theta_1,\dots,\sin\theta_n)$.}
+  {}
+  {prop:separable-symplectic}
+\ReaderSymbol{sec:intro}{\Phi_h^T}
+  {Explicit drift map}{Symplectomorphism}
+  {Exact time-$h$ flow $(\theta,\rho) \mapsto (\theta - h\rho^{-1}, \rho)$ of the separable kinetic term $T(\rho)$.}
+  {}
+  {prop:separable-symplectic}
+\ReaderSymbol{sec:intro}{\Phi_h^U}
+  {Explicit kick map}{Symplectomorphism}
+  {Exact time-$h$ flow $(\theta,\rho) \mapsto (\theta, \rho - h\nabla U_A(\theta))$ of the separable potential term $U_A(\theta)$.}
+  {}
+  {prop:separable-symplectic}
+\ReaderSymbol{sec:intro}{h}
+  {Integration step size}{Positive real}
+  {Time step size $h > 0$ of the explicit symplectic splitting integrator.}
+  {}
+  {prop:separable-symplectic}
+\ReaderSymbol{sec:intro}{K}
+  {Compact phase-space subset}{Compact set}
+  {A compact subset $K \subset \Omega_A$ on which sufficiently small step sizes $h > 0$ keep symplectic iterates inside $\Omega_A$.}
+  {}
+  {prop:separable-symplectic}
+
+% sec:poisson
+\ReaderUse{sec:poisson}{paper-start}{n}
+\ReaderUse{sec:poisson}{paper-start}{N}
+\ReaderUse{sec:poisson}{paper-start}{m}
+\ReaderUse{sec:poisson}{paper-start}{V}
+\ReaderUse{sec:poisson}{paper-start}{X}
+\ReaderUse{sec:poisson}{paper-start}{\off}
+\ReaderUse{sec:poisson}{paper-start}{V_i}
+\ReaderUse{sec:poisson}{paper-start}{W_i}
+\ReaderUse{sec:poisson}{paper-start}{\Pi}
+\ReaderUse{sec:poisson}{paper-start}{\mathcal{D}}
+\ReaderUse{sec:poisson}{paper-start}{E_{ij}}
+\ReaderUse{sec:poisson}{paper-start}{\theta}
+\ReaderUse{sec:poisson}{paper-start}{\rho}
+\ReaderUse{sec:poisson}{sec:intro}{\diag}
+\ReaderUse{sec:poisson}{sec:intro}{\Phi_A}
+\ReaderUse{sec:poisson}{sec:intro}{\Omega_A}
+\ReaderUse{sec:poisson}{sec:intro}{\omega}
+\ReaderUse{sec:poisson}{sec:main-results}{A}
+\ReaderUse{sec:poisson}{sec:intro}{V^{\mathrm{reg}}}
+\ReaderUse{sec:poisson}{sec:intro}{R_{I_1 J_1, I_2 J_2}}
+\ReaderSymbol{sec:poisson}{q}
+  {Rational-chart position vector}{Vector}
+  {Tangent coordinates $q_i = \tan\theta_i$ on the dense open chart $\{\cos\theta_i \ne 0\} \subset \Omega_A$.}
+  {}
+  {sec:poisson}
+\ReaderAlias{sec:poisson}{q}{q_i,q_k}
+\ReaderSymbol{sec:poisson}{r_i}
+  {Rational-chart momentum}{Positive real}
+  {Conjugate rational-chart momentum $r_i = \rho_i \cos^2\theta_i > 0$ satisfying $\omega = \sum_k dq_k \wedge dr_k$.}
+  {}
+  {sec:poisson}
+\ReaderAlias{sec:poisson}{r_i}{r_k}
+\ReaderSymbol{sec:poisson}{Y}
+  {Resolvent inverse matrix}{Matrix}
+  {The inverse matrix $Y = (A + \diag(q))^{-1}$ appearing in the rational chart formula for $\Phi_A$.}
+  {}
+  {sec:poisson}
+\ReaderAlias{sec:poisson}{Y}{Y_{kk}}
+\ReaderSymbol{sec:poisson}{Z_r}
+  {Iterated Lie-bracket family}{Vector field}
+  {The recursively defined vector fields $Z_1 = [W_i, W_j]$, $Z_{r+1} = [[Z_r, W_i], W_j] = 2^r (X_{ij} X_{ji})^{r+1}(V_i - V_j)$ proving $\dim_\R\Lie_\R\{V_i, W_i\} = \infty$.}
+  {}
+  {sec:poisson}
+\ReaderAlias{sec:poisson}{Z_r}{Z_1,Z_{r+1}}
+
+% sec:control
+\ReaderUse{sec:control}{paper-start}{n}
+\ReaderUse{sec:control}{paper-start}{N}
+\ReaderUse{sec:control}{paper-start}{m}
+\ReaderUse{sec:control}{paper-start}{V}
+\ReaderUse{sec:control}{paper-start}{X}
+\ReaderUse{sec:control}{paper-start}{\off}
+\ReaderUse{sec:control}{paper-start}{D(t)}
+\ReaderUse{sec:control}{paper-start}{L(t)}
+\ReaderUse{sec:control}{paper-start}{S}
+\ReaderUse{sec:control}{paper-start}{E_{ij}}
+\ReaderUse{sec:control}{paper-start}{V_i}
+\ReaderUse{sec:control}{paper-start}{W_i}
+\ReaderUse{sec:control}{paper-start}{\mathcal{D}}
+\ReaderUse{sec:control}{paper-start}{\mathcal{D}^{(i,j)}}
+\ReaderUse{sec:control}{paper-start}{U}
+\ReaderUse{sec:control}{sec:intro}{V^{\mathrm{reg}}}
+\ReaderUse{sec:control}{sec:intro}{\mathcal{B}_0(S)}
+\ReaderUse{sec:control}{sec:intro}{c(S)}
+\ReaderUse{sec:control}{sec:intro}{R_{I_1 J_1, I_2 J_2}}
+\ReaderSymbol{sec:control}{P_0}
+  {Constant edge field}{Vector field}
+  {The constant vector field $P_0(X) = E_{12}$ actuating directed edge $(1,2)$.}
+  {}
+  {sec:control}
+\ReaderSymbol{sec:control}{P_L}
+  {Left-multiplied edge field}{Vector field}
+  {The linear vector field $P_L(X) = \off(X E_{12})$ in the single-edge closure $\mathcal{D}^{(1,2)}$.}
+  {}
+  {sec:control}
+\ReaderSymbol{sec:control}{P_R}
+  {Right-multiplied edge field}{Vector field}
+  {The linear vector field $P_R(X) = \off(E_{12} X)$ in the single-edge closure $\mathcal{D}^{(1,2)}$.}
+  {}
+  {sec:control}
+\ReaderSymbol{sec:control}{P_2}
+  {Quadratic edge field}{Vector field}
+  {The quadratic vector field $P_2(X) = \off(X E_{12} X)$ in the single-edge closure $\mathcal{D}^{(1,2)}$.}
+  {}
+  {sec:control}
+
+% sec:sde
+\ReaderUse{sec:sde}{paper-start}{n}
+\ReaderUse{sec:sde}{paper-start}{m}
+\ReaderUse{sec:sde}{paper-start}{V}
+\ReaderUse{sec:sde}{paper-start}{X}
+\ReaderUse{sec:sde}{paper-start}{\off}
+\ReaderUse{sec:sde}{paper-start}{D(t)}
+\ReaderUse{sec:sde}{paper-start}{V_i}
+\ReaderUse{sec:sde}{paper-start}{W_i}
+\ReaderUse{sec:sde}{paper-start}{\mathcal{D}}
+\ReaderUse{sec:sde}{paper-start}{E_{ij}}
+\ReaderUse{sec:sde}{sec:intro}{\diag}
+\ReaderUse{sec:sde}{sec:intro}{V^{\mathrm{reg}}}
+\ReaderUse{sec:sde}{sec:intro}{B_k}
+\ReaderUse{sec:sde}{sec:intro}{\tilde B_k}
+\ReaderUse{sec:sde}{sec:intro}{\sigma_k}
+\ReaderUse{sec:sde}{sec:intro}{\tau_k}
+\ReaderUse{sec:sde}{sec:intro}{\mathcal{L}_{X(0)}}
+\ReaderUse{sec:sde}{sec:intro}{\tau_{\mathrm{reg}}}
+\ReaderSymbol{sec:sde}{G}
+  {Transverse diffusion field}{Vector field}
+  {A continuous vector field $G : V \to V$ with $G(X_0) \notin \mathcal{D}_{X_0}$ driving noise transverse to the symplectic leaf.}
+  {}
+  {thm:stochastic-confinement}
+\ReaderAlias{sec:sde}{G}{G(X),G_z}
+
+% sec:symplectic
+\ReaderUse{sec:symplectic}{paper-start}{n}
+\ReaderUse{sec:symplectic}{paper-start}{N}
+\ReaderUse{sec:symplectic}{paper-start}{V}
+\ReaderUse{sec:symplectic}{paper-start}{H_A}
+\ReaderUse{sec:symplectic}{paper-start}{T(\rho)}
+\ReaderUse{sec:symplectic}{paper-start}{U_A(\theta)}
+\ReaderUse{sec:symplectic}{paper-start}{\theta}
+\ReaderUse{sec:symplectic}{paper-start}{\rho}
+\ReaderUse{sec:symplectic}{sec:intro}{\Phi_A}
+\ReaderUse{sec:symplectic}{sec:intro}{\Omega_A}
+\ReaderUse{sec:symplectic}{sec:intro}{\omega}
+\ReaderUse{sec:symplectic}{sec:main-results}{A}
+\ReaderUse{sec:symplectic}{sec:intro}{C(\theta)}
+\ReaderUse{sec:symplectic}{sec:intro}{S(\theta)}
+\ReaderUse{sec:symplectic}{sec:intro}{\Phi_h^T}
+\ReaderUse{sec:symplectic}{sec:intro}{\Phi_h^U}
+\ReaderUse{sec:symplectic}{sec:intro}{h}
+\ReaderUse{sec:symplectic}{sec:intro}{K}
+\ReaderUse{sec:symplectic}{sec:intro}{\mathcal{L}_{X(0)}}
+\ReaderSymbol{sec:symplectic}{\Psi_h}
+  {Symmetric splitting step}{Symplectomorphism}
+  {One time-$h$ step $\Phi_{c_s h}^U \circ \Phi_{d_{s-1} h}^T \circ \cdots \circ \Phi_{c_1 h}^U$ of a symmetric composition integrator on $(\Omega_A, \omega)$.}
+  {}
+  {sec:symplectic}
+\ReaderSymbol{sec:symplectic}{S_6}
+  {Rational Cayley witness}{Matrix}
+  {The $6\times 6$ rational Cayley witness from~\cite{RuddHamiltonian2026} used for the long-time integration benchmark.}
+  {}
+  {sec:symplectic}
+
+% sec:conclusion
+\ReaderUse{sec:conclusion}{paper-start}{n}
+\ReaderUse{sec:conclusion}{paper-start}{N}
+\ReaderUse{sec:conclusion}{paper-start}{V}
+\ReaderUse{sec:conclusion}{paper-start}{X}
+\ReaderUse{sec:conclusion}{paper-start}{V_i}
+\ReaderUse{sec:conclusion}{paper-start}{W_i}
+\ReaderUse{sec:conclusion}{paper-start}{\Pi}
+\ReaderUse{sec:conclusion}{paper-start}{\mathcal{D}}
+\ReaderUse{sec:conclusion}{paper-start}{S}
+\ReaderUse{sec:conclusion}{paper-start}{E_{ij}}
+\ReaderUse{sec:conclusion}{paper-start}{U}
+\ReaderUse{sec:conclusion}{sec:intro}{c(S)}
+
+% app:verification
+\ReaderUse{app:verification}{paper-start}{n}
+\ReaderUse{app:verification}{paper-start}{\mathcal{D}^{(i,j)}}

@@ -1,0 +1,201 @@
+{
+  "content_sha256": "43d127b81a0826ece2339230865832a3732c67322c4d24d2454c222803229b3c",
+  "excluded_path_count": 2,
+  "excluded_release_outputs": [],
+  "excluded_symlinks": [],
+  "files": [
+    {
+      "bytes": 108,
+      "mode": "100644",
+      "path": ".gitignore",
+      "role": "export-support",
+      "sha256": "8aec252fe1e8e2a04924eeac30581deea8368b151c9e82d6601a1d6393be8b27",
+      "source_blob": null
+    },
+    {
+      "bytes": 0,
+      "mode": "100644",
+      "path": ".nojekyll",
+      "role": "export-support",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_blob": null
+    },
+    {
+      "bytes": 1465,
+      "mode": "100644",
+      "path": ".zenodo.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "3ff1136089d19f092784d388a22b02d8b26aca87ca33dd15c70b371254e811bd",
+      "source_blob": "572cb2e63838fd4abb70253ac66811ce88579625"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "LICENSE",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "55bd30dbbfb4a62d77bfd74a183e68ac3fa392c12802e0b56ad02613b9248d7c",
+      "source_blob": "48fe1688b86d4e1feef1d929170e74cc8adff356"
+    },
+    {
+      "bytes": 468,
+      "mode": "100644",
+      "path": "Makefile",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "68228a387e612610d00f1b87c09c9e2125a0bbc7ab089cff8fabbb5051c839c5",
+      "source_blob": "f2baf7783442b903bf1ad513a898e0ce159b5c8b"
+    },
+    {
+      "bytes": 431,
+      "mode": "100644",
+      "path": "PROVENANCE.md",
+      "role": "provenance",
+      "sha256": "99048715afba6a6bfa1a05454e95a8857b7f473daac539a7d290ad8a0cc545cb",
+      "source_blob": null
+    },
+    {
+      "bytes": 4177,
+      "mode": "100644",
+      "path": "README.md",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "e74809671f8009c0f67c616fd1624d11eece6fb2217ff1e096631350372d7529",
+      "source_blob": "eba83c16319d7c16b3e50421f082c8ea12edd0e2"
+    },
+    {
+      "bytes": 470,
+      "mode": "100644",
+      "path": "disclosure.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "e22389ddb5f2e7b49c015686256860c1feaaea3248ef974eae0fa9bc87afdaf2",
+      "source_blob": "87846308856d7fe1d57cc1c5decb50f33e04d16b"
+    },
+    {
+      "bytes": 1655,
+      "mode": "100644",
+      "path": "interactive/figure.css",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "fa1a987ad7f3e5cc5825cd5d3bdc0f7420f5413033d11dbdd6f11fac2c846423",
+      "source_blob": "cd9b6c5668ddbd5be34884748f97a16ef104dbba"
+    },
+    {
+      "bytes": 1040,
+      "mode": "100644",
+      "path": "interactive/figure.html",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "de4fe2c10526150e607d5dab5a463a25426877011bee69dd07034d600bea2ca5",
+      "source_blob": "e541a223f9eb1c35cd31d3b5bee6cc7e931fdfd1"
+    },
+    {
+      "bytes": 15493,
+      "mode": "100644",
+      "path": "interactive/figure.js",
+      "rewrites": [],
+      "role": "support",
+      "sha256": "31756153d04a6c751e60bb754ffddc63392dc59c7bd2ebe79d623f4c65ee516c",
+      "source_blob": "eb0bd1e4888ec4aab5a6f42a4797cdf794cbf976"
+    },
+    {
+      "bytes": 539594,
+      "mode": "100644",
+      "path": "main.pdf",
+      "rewrites": [],
+      "role": "release-output",
+      "sha256": "2ce15a2ea3b4c224d6cf6772ded28ed9aa033e10c5e0587ebd0b53ece61d2e22",
+      "source_blob": "3e88cff10ca1a2050e4b97385236618d0c95118e"
+    },
+    {
+      "bytes": 62157,
+      "mode": "100644",
+      "path": "main.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4c791062d0490488afaf3687a823cdc199c089311673ba18f73d325fc9d5783a",
+      "source_blob": "97c562e6fefbf865a2f09a10d213d766697cd248"
+    },
+    {
+      "bytes": 18350,
+      "mode": "100644",
+      "path": "notation/symbols.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "3c08be6d40a352e2e8178a112eac54fc1ea4141e25b893f7e2b837911d5df3f3",
+      "source_blob": "2c16f07d6e79f60ca43bac5cccebc072b1a010c2"
+    },
+    {
+      "bytes": 5709,
+      "mode": "100644",
+      "path": "overview.json",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "f0ebed6a37d9d0ef05f0c5be0f79e1208fd3f2ece61528bb821e195ea3736b74",
+      "source_blob": "bb7d588055a64c87071e9c2c7358c5cbab67a316"
+    },
+    {
+      "bytes": 1755,
+      "mode": "100644",
+      "path": "reader-annotations.tex",
+      "rewrites": [],
+      "role": "manuscript-source",
+      "sha256": "4f43baf6581ea30075e343a3bafb6328b751c1ca16d27b322fb1e81a150cabc6",
+      "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
+    },
+    {
+      "bytes": 831,
+      "mode": "100644",
+      "path": "terms/balanced-cut.svg",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "bc414a599823bbefa42974fd3da4e5b01dbd4683c79d41d1ed46bfa7973f7650",
+      "source_blob": "818530fac61c75f55c7d07a4b1d134caadbb323f"
+    },
+    {
+      "bytes": 892,
+      "mode": "100644",
+      "path": "terms/cubic-poisson.svg",
+      "rewrites": [],
+      "role": "figure",
+      "sha256": "04e70a01cfe96b23716ed05cf5728e3b222c5d39b74ec09be8b1c5f0eeeb4376",
+      "source_blob": "0befc76f30ac8033380cdb8c5541e45e0fc46699"
+    },
+    {
+      "bytes": 152,
+      "mode": "100644",
+      "path": "verification/MANIFEST.sha256",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "40b03c0025fe2c948248aace5408cccd20572b96b828b109a83c5beb69ea6445",
+      "source_blob": "a558ba4c980fdd513d46259a180e642b510fc6d1"
+    },
+    {
+      "bytes": 3018,
+      "mode": "100644",
+      "path": "verification/README.md",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "ce573870d914c47de090a2be2125887ce7f4362a779731ca128799d70332640b",
+      "source_blob": "bebf2d8e75ea354d52acbd9bbf01fb48e9dbaa16"
+    },
+    {
+      "bytes": 26204,
+      "mode": "100644",
+      "path": "verification/verify.py",
+      "rewrites": [],
+      "role": "verification",
+      "sha256": "d0ef6eeae7241fea69e00a5fcc8cd210549589bee0d285935993287c1ab302e0",
+      "source_blob": "c3dbf5b2261b7670a34e32e1143dda0b07020015"
+    }
+  ],
+  "github": "tavisrudd/poisson-balance-control",
+  "main_sources": [
+    "main.tex"
+  ],
+  "manifest_self_excluded": true,
+  "repository": "poisson-balance-control",
+  "schema_version": 1
+}

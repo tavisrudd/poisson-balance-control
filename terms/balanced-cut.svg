@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 130" role="img" aria-label="Balanced bipartition I and J with no edge from I to J">
+  <ellipse cx="75" cy="65" rx="44" ry="42" fill="#2c5f8a" fill-opacity=".12" stroke="#2c5f8a" stroke-width="1.5"/>
+  <ellipse cx="185" cy="65" rx="44" ry="42" fill="#a63d2f" fill-opacity=".12" stroke="#a63d2f" stroke-width="1.5"/>
+  <line x1="130" y1="16" x2="130" y2="114" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <text x="75" y="69" text-anchor="middle" font-size="13" fill="#2c5f8a">I (size m)</text>
+  <text x="185" y="69" text-anchor="middle" font-size="13" fill="#a63d2f">J (size m)</text>
+  <text x="130" y="124" text-anchor="middle" font-size="10" fill="currentColor" opacity=".75">Avoided cuts ⇒ ratios det(X_IJ)/det(X_I′J′) invariant</text>
+</svg>

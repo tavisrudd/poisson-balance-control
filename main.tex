@@ -1,0 +1,531 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\gl}{\mathfrak{gl}}
+\newcommand{\so}{\mathfrak{so}}
+\DeclareMathOperator{\off}{off}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\Ort}{O}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Lie}{Lie}
+
+\input{reader-annotations}
+
+\title{Cubic Poisson Geometry, Balanced-Cut Controllability Obstructions, and Stochastic Leaf Confinement in Asymmetric Network Dynamics}
+\author{Tavis Rudd}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We develop the intrinsic Poisson geometry, nonlinear controllability theory, stochastic leaf-confinement dichotomy, and structure-preserving numerical integration of controlled and stochastic asymmetric pure-influence network dynamics,
+\[
+  \dot X = \off(X D(t) X) + L(t) X + X L(t) + \sum_{(i,j)\in S} u_{ij}(t)\, E_{ij},
+\]
+on the $N = n(n-1)$-dimensional space $V$ of real $n \times n$ matrices with zero diagonal. Building on the global canonical Hamiltonian semi-conjugacy of Rudd~(2026), we establish four main results. First, we express the intrinsic cubic polynomial Poisson bivector $\Pi(X) = \frac{1}{2}\sum_{k=1}^n W_k(X)\wedge V_k(X)$ in closed anticommutator trace and coordinate form, distinguishing it from classical commutator $r$-matrix brackets on $\gl_n$, and prove that the involutive leaf distribution $\mathcal{D} = \operatorname{span}\{V_i, W_i\}$ generates an infinite-dimensional real Lie algebra for every $n \ge 3$ (showing that zero-diagonal dynamics are not finite-dimensional Lie--Hamilton systems). Second, we prove a graph-theoretic balanced-cut controllability obstruction: arbitrary time-varying diagonal controls $(D(t), L(t))$ are trapped inside a maximal integral manifold of $\mathcal{D}$ (a $2n$-dimensional symplectic leaf of codimension $n(n-3)$ on $V^{\mathrm{reg}}$ for $n \ge 5$; dimension at most $7$ at $n = 4$), every ratio of ordered balanced bipartition determinants avoiding a directed edge-control set $S$ is an exact global invariant for even $n = 2m$, and any single directed edge control $u(t)E_{ij}$ closes into an involutive distribution $\mathcal{D}^{(i,j)}$ of rank at most $2n+4$ (at most $9$ at $n=4$), proving analytically that one edge can never restore controllability for any $n \ge 4$. Conversely, numerical variational-pullback verification at sampled initial points for $n \in \{4, 5, 6\}$ confirms that a directed Hamiltonian path ($n-1$ edges) or a single sampled dense control $u(t)U$ restores full $N$-dimensional accessibility. Third, we prove an It\^o--Stratonovich leaf-confinement theorem: because $DV_k[V_k] = V_k$ and $DW_k[W_k] \equiv 0$, for $n \ge 5$ both Stratonovich and It\^o independent diagonal noise preserve every regular $2n$-dimensional symplectic leaf almost surely up to exit from $V^{\mathrm{reg}}$ or explosion (at $n = 4$, they preserve the $7$-dimensional $\mathcal{D}$-leaves and $5$ determinant ratios, not the $6$-dimensional $\Pi$-leaves), whereas transverse off-diagonal noise breaks confinement. Fourth, we exploit the separability of the leaf Hamiltonian $H_A(\theta,\rho) = T(\rho) + U_A(\theta)$ to construct explicit symmetric St\"ormer--Verlet and fourth-order Yoshida symplectic integrators in $2n$ variables that conserve all Casimir ratios identically in exact arithmetic (observed $< 10^{-15}$ at $n = 6, T = 400$) with bounded oscillatory energy error while iterates remain in a compact subset of a single connected component of $\Omega_A$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Poisson geometry; nonlinear controllability; structural balance; symplectic foliation; stochastic differential equations; symplectic integration; signed networks.\\
+\textbf{MSC 2020:} 53D17, 93B05, 60H10, 37M15, 91D30.
+
+\section{Introduction and Main Results}\label{sec:intro}
+\ReaderCites{Heider1946,Marvel2011,Traag2013,CFPB2021,RuddHamiltonian2026,RuddAsymmetric2026,RuddStochastic2026,Sussmann1973,OevelRagnisco1989,LiParmentier1989,Ballesteros2015,LazaroCamiOrtega2008}
+
+In continuous-time structural balance theory~\cite{Heider1946,Marvel2011,Traag2013,CFPB2021}, an $n$-agent signed appraisal network without self-loops evolves on the $N := n(n-1)$-dimensional vector space
+\begin{equation}\label{eq:ambient-space}
+  V := \{X \in \R^{n\times n} : X_{ii} = 0 \text{ for all } 1 \le i \le n\} \cong \R^{n(n-1)}.
+\end{equation}
+Cisneros-Velarde, Friedkin, Proskurnikov, and Bullo~\cite{CFPB2021} introduced the autonomous pure-influence equation $\dot X = \off(X^2)$, where $\off(M) := M - \diag(M_{11},\dots,M_{nn})$ removes self-appraisals. In~\cite{RuddHamiltonian2026}, we showed that $\dot X = \off(X^2)$ admits an exact global canonical $n$-degree-of-freedom Hamiltonian semi-conjugacy $\Phi_A : (\Omega_A, \omega) \to V$ for every $A \in \GL_n(\R)$ and every $n \ge 2$, using it to prove positive-measure KAM quasi-periodicity for every even $n \ge 6$ (and, with~\cite{RuddAsymmetric2026}, every even $n \ge 4$).
+
+The purpose of the present paper is to move beyond the autonomous flow $\dot X = \off(X^2)$ and develop the \emph{intrinsic Poisson geometry, nonlinear control theory, stochastic leaf confinement, and structure-preserving numerical integration} of the broader non-autonomous, controlled, and stochastic family
+\begin{equation}\label{eq:controlled-ode}
+  \dot X = \off\bigl(X D(t) X\bigr) + L(t) X + X L(t) + \sum_{(i,j)\in S} u_{ij}(t)\, E_{ij},
+\end{equation}
+where $D(t) = \diag(d_1(t),\dots,d_n(t))$ represents time-varying heterogeneous agent influence rates, $L(t) = \diag(\ell_1(t),\dots,\ell_n(t))$ represents agent-specific multiplicative scaling, and $S \subset \{(i,j) : 1 \le i \ne j \le n\}$ is a directed graph of direct pairwise edge interventions with scalar controls $u_{ij}(t)$.
+
+\subsection{Main results}\label{sec:main-results}
+
+Define the $2n$ polynomial vector fields on $V$:
+\begin{equation}\label{eq:vw-fields}
+  V_i(X) := E_{ii} X + X E_{ii}, \qquad W_i(X) := \off(X E_{ii} X) \qquad (1 \le i \le n),
+\end{equation}
+so that the diagonal-control part of~\eqref{eq:controlled-ode} is $\sum_{i=1}^n d_i(t) W_i(X) + \sum_{i=1}^n \ell_i(t) V_i(X)$, and let $\mathcal{D}_X := \operatorname{span}\{V_i(X), W_i(X) : 1 \le i \le n\} \subset V$. Throughout, we use the Lie bracket convention $[F, G](X) := DG(X)[F(X)] - DF(X)[G(X)]$.
+
+\begin{theorem}[Global Anticommutator Cubic Poisson Structure and Infinite-Dimensional Closure]\label{thm:cubic-poisson}
+\ReaderFocus{thm:cubic-poisson}
+\uses{eq:ambient-space,eq:vw-fields}
+For every integer $n \ge 2$, the homogeneous cubic polynomial bivector
+\begin{equation}\label{eq:pi-def}
+  \Pi(X) := \frac{1}{2}\sum_{k=1}^n W_k(X) \wedge V_k(X)
+\end{equation}
+defines a global Poisson structure on $V$ ($[\Pi, \Pi]_S \equiv 0$) with explicit coordinate bracket ($a \ne b$, $c \ne d$, $X_{ii} = 0$)
+\begin{equation}\label{eq:coord-bracket}
+  \{X_{ab}, X_{cd}\}_\Pi = \frac{1}{2}\Bigl[\bigl(X_{ac} X_{cb} + X_{ad} X_{db}\bigr) X_{cd} - \bigl(X_{ca} X_{ad} + X_{cb} X_{bd}\bigr) X_{ab}\Bigr]
+\end{equation}
+and equivalent anticommutator trace pairing (identifying $df \in T_X^*V$ with the zero-diagonal matrix $(df)_{ba} = \partial f/\partial X_{ab}$):
+\begin{equation}\label{eq:trace-bracket}
+  \Pi(df, dg)(X) = \frac{1}{2}\tr\!\Bigl(\diag(X\,df\,X)\bigl(X\,dg + dg\,X\bigr) - \diag(X\,dg\,X)\bigl(X\,df + df\,X\bigr)\Bigr).
+\end{equation}
+Furthermore:
+\begin{enumerate}
+  \item The generators~\eqref{eq:vw-fields} satisfy the involutive relations
+  \begin{equation}\label{eq:vw-brackets}
+    [V_i, V_j] = 0, \qquad [V_i, W_j] = 2\delta_{ij} W_j, \qquad [W_i, W_j] = X_{ij} X_{ji}(V_i - V_j),
+  \end{equation}
+  so $\mathcal{D}$ is involutive over $C^\infty(V)$; however, for every $n \ge 3$, the real Lie algebra $\Lie_\R\{V_i, W_i\}$ generated by~\eqref{eq:vw-fields} is \emph{infinite-dimensional}.
+  \item The generic rank of $\mathcal{D}_X$ is $1$ at $n = 2$, $7$ at $n = 4$, and $2n$ for every $n \ge 3$ with $n \ne 4$; the generic rank of $\Pi(X)$ is $0$ at $n = 2$, $6$ for $n \in \{3, 4\}$, and $2n$ for every $n \ge 5$. For every $n \ge 3$ with $n \ne 4$, the Zariski-open full-rank locus $V^{\mathrm{reg}} := \{X \in V : \dim\mathcal{D}_X = 2n\}$ is nonempty and dense, and $(V^{\mathrm{reg}}, \Pi)$ is regularly foliated by $2n$-dimensional symplectic leaves of codimension $n(n-3)$ (at $n = 4$, $V^{\mathrm{reg}} = \emptyset$, and the intersection $\{\dim\mathcal{D}_X = 7\} \cap \{\rk\Pi(X) = 6\}$ is regularly foliated by $6$-dimensional symplectic leaves of codimension $6$ inside the $7$-dimensional leaves of $\mathcal{D}$).
+\end{enumerate}
+\end{theorem}
+\ReaderInteractive{poisson}
+
+Next, we characterize the nonlinear controllability obstructions of~\eqref{eq:controlled-ode}. For even $n = 2m \ge 4$ and any directed edge-control set $S \subset \{(i,j) : i \ne j\}$, let
+\begin{equation}\label{eq:avoid-cuts}
+  \mathcal{B}_0(S) := \bigl\{(I, J) : I \sqcup J = \{1,\dots,2m\},\; |I| = |J| = m,\; (I \times J) \cap S = \emptyset\bigr\}
+\end{equation}
+be the set of ordered balanced directed bipartitions that have no controlled edge directed from $I$ to $J$, and set $c(S) := |\mathcal{B}_0(S)|$.
+
+\begin{theorem}[Diagonal and Balanced-Cut Controllability Obstructions]\label{thm:controllability-obstructions}
+\ReaderFocus{thm:controllability-obstructions}
+\uses{thm:cubic-poisson,eq:controlled-ode,eq:avoid-cuts}
+Consider the controlled network~\eqref{eq:controlled-ode} on $V \cong \R^{n(n-1)}$:
+\begin{enumerate}
+  \item \emph{Diagonal confinement:} With $S = \emptyset$, every Carath\'eodory solution for locally integrable diagonal controls $D(t), L(t)$ stays inside the unique maximal integral manifold of $\mathcal{D}$ through $X(0)$ (dimension $2n$, codimension $n(n-3)$ on $V^{\mathrm{reg}}$ for $n \ge 5$; dimension at most $7$, codimension at least $5$ at $n = 4$).
+  \item \emph{Balanced-cut obstruction (even $n = 2m \ge 4$):} Fix increasing index orderings on $I$ and $J$ so $\det(X_{IJ})$ has a well-defined sign. For any directed edge-control set $S$, any locally integrable controls $D(t), L(t), u_{ij}(t)$, and any two avoided ordered bipartitions $(I_1, J_1), (I_2, J_2) \in \mathcal{B}_0(S)$, the rational function
+  \begin{equation}\label{eq:cut-invariant}
+    R_{I_1 J_1, I_2 J_2}(X) := \frac{\det(X_{I_1 J_1})}{\det(X_{I_2 J_2})}
+  \end{equation}
+  is an exact global invariant of~\eqref{eq:controlled-ode} on $\{\det(X_{I_2 J_2}) \ne 0\}$ (and every hypersurface $\{\det(X_{IJ}) = 0\}$ for $(I, J) \in \mathcal{B}_0(S)$ is itself invariant, preserving $\operatorname{sgn}\det(X_{IJ})$) throughout the maximal interval of existence. Consequently, $c(S) \le 1$ is necessary for full $N$-dimensional accessibility (LARC) on $V$, while finite-time global controllability on $V$ (including reaching structurally balanced states, which satisfy $\det(X_{IJ}) = 0$, from $\det(X_{IJ}(0)) \ne 0$) requires $c(S) = 0$.
+  \item \emph{Single-edge $(2n+4)$-dimensional involutive closure (all $n \ge 4$):} For any single directed edge $(i, j)$ ($i \ne j$), the augmented distribution
+  \begin{equation}\label{eq:single-edge-dist}
+    \mathcal{D}^{(i,j)}_X := \mathcal{D}_X + \operatorname{span}\!\bigl\{E_{ij},\; \off(X E_{ij}),\; \off(E_{ij} X),\; \off(X E_{ij} X)\bigr\}
+  \end{equation}
+  is \emph{involutive} on $V$ of rank at most $2n + 4$ (and rank at most $9$ at $n = 4$). Because $2n + 4 < n(n-1)$ for every $n \ge 5$ (codimension at least $(n-4)(n+1)$) and $9 < 12$ at $n = 4$, a single directed edge control $u(t) E_{ij}$ can never restore full controllability on $V$ for any $n \ge 4$.
+\end{enumerate}
+\end{theorem}
+\ReaderInteractive{cuts}
+
+\begin{theorem}[It\^o--Stratonovich Leaf-Confinement Dichotomy]\label{thm:stochastic-confinement}
+\ReaderFocus{thm:stochastic-confinement}
+\uses{thm:cubic-poisson,eq:vw-fields}
+Let $(B_1,\dots,B_n, \tilde B_1,\dots,\tilde B_n)$ be independent standard Brownian motions on a filtered probability space satisfying the usual conditions, and consider the It\^o stochastic differential equation on $V$:
+\begin{equation}\label{eq:diag-sde}
+  dX = \bigl(\off(X D(t) X) + L(t) X + X L(t)\bigr)\,dt + \sum_{k=1}^n \sigma_k(t) V_k(X)\,dB_k + \sum_{k=1}^n \tau_k(t) W_k(X)\,d\tilde B_k,
+\end{equation}
+with locally bounded (in the stopping-time sense) progressively measurable coefficients $D, L, \sigma_k, \tau_k$. Then:
+\begin{enumerate}
+  \item The directional self-derivatives satisfy the exact identities
+  \begin{equation}\label{eq:ito-exact}
+    DV_k(X)[V_k(X)] = V_k(X), \qquad DW_k(X)[W_k(X)] \equiv 0 \qquad (1 \le k \le n)
+  \end{equation}
+  identically on $V$. Consequently, if $\sigma_k, \tau_k$ are continuous semimartingales with $d\langle\sigma_k, B_k\rangle = 0$ and $d\langle\tau_k, \tilde B_k\rangle = 0$ (in particular, deterministic continuous bounded-variation or independent-noise coefficients), then the Stratonovich form of~\eqref{eq:diag-sde} differs only by the tangent drift $-\frac{1}{2}\sum_{k=1}^n \sigma_k(t)^2 V_k(X)$, which lies in $\mathcal{D}_X$ (and zero correction for every $W_k$ term).
+  \item For $n \ge 5$ (and trivially $n = 3$) and every initial condition $X(0) \in V^{\mathrm{reg}}$, the strong solution of~\eqref{eq:diag-sde}—whether interpreted in It\^o form for general locally bounded progressively measurable coefficients, or in Stratonovich form under the semimartingale hypothesis of~(1)—remains almost surely inside the initial $2n$-dimensional symplectic leaf $\mathcal{L}_{X(0)}$ up to $\tau_{\mathrm{reg}} \wedge \tau_{\mathrm{exp}}$ (the first exit time from $V^{\mathrm{reg}}$ or explosion time). At $n = 4$, it remains almost surely inside the initial $7$-dimensional integral manifold of $\mathcal{D}$ up to exit from the rank-$7$ locus or explosion (preserving the $5$ determinant ratios, whereas for generic initial data and nontrivial noise $\sum_k(\sigma_k^2 + \tau_k^2) > 0$ on a positive-measure subset before leaving the generic locus, it exits the $6$-dimensional $\Pi$-leaf a.s.). For every even $n = 2m \ge 4$, every bipartition-determinant ratio $\det(X_{I_1 J_1})/\det(X_{I_2 J_2})$ with $\det(X_{I_2 J_2}(0)) \ne 0$ is conserved pathwise almost surely up to $\tau_{\mathrm{exp}}$.
+  \item Conversely (vacuously for $n = 3$), if $X_0 \in V^{\mathrm{reg}}$ ($n \ge 5$) or $X_0$ lies in the rank-$7$ locus of $\mathcal{D}$ ($n = 4$), $W_t$ is a scalar Brownian motion independent of $(B,\tilde B)$, and $G : V \to V$ is continuous with $G(X_0) \notin \mathcal{D}_{X_0}$ (or similarly for multi-dimensional independent noise with some component outside $\mathcal{D}_{X_0}$~\cite{RuddStochastic2026}), then for any continuous semimartingale solution of~\eqref{eq:diag-sde} plus $G(X)\,dW_t$, some local transverse coordinate $z_j$ has strictly increasing quadratic variation on $[0, \tau]$ for a stopping time $\tau > 0$ a.s., so $\inf\{t \in (0,\tau] : z(t) \ne z(0)\} = 0$ and global leaf confinement is broken immediately almost surely.
+\end{enumerate}
+\end{theorem}
+\ReaderInteractive{sde}
+
+\begin{proposition}[Explicit Separable Symplectic Splitting]\label{prop:separable-symplectic}
+\ReaderFocus{prop:separable-symplectic}
+\uses{thm:cubic-poisson}
+For every $A \in \GL_n(\R)$, let $C(\theta) := \diag(\cos\theta_1,\dots,\cos\theta_n)$, $S(\theta) := \diag(\sin\theta_1,\dots,\sin\theta_n)$, and $\Omega_A := \{(\theta,\rho) \in (\R/2\pi\Z)^n \times \R_{>0}^n : \det(C(\theta)A + S(\theta)) \ne 0\}$. The canonical leaf Hamiltonian of~\cite{RuddHamiltonian2026},
+\begin{equation}\label{eq:sep-H}
+  H_A(\theta, \rho) = T(\rho) + U_A(\theta), \qquad
+  T(\rho) := -\sum_{i=1}^n \log\rho_i, \quad
+  U_A(\theta) := -2\log\bigl|\det\bigl(C(\theta)A + S(\theta)\bigr)\bigr|,
+\end{equation}
+is separable in $(\theta, \rho) \in \Omega_A$ and pushes forward via $\Phi_A$ to $\dot X = \off(X^2)$. Both elementary flows $\Phi_h^T(\theta,\rho) = (\theta - h\rho^{-1}, \rho)$ and $\Phi_h^U(\theta,\rho) = (\theta, \rho - h\nabla U_A(\theta))$ are explicit in closed form and locally symplectic on open subsets of $(\Omega_A, \omega)$. Every consistent symmetric composition method of order $p$ (including second-order St\"ormer--Verlet, $p = 2$, and fourth-order Yoshida splitting, $p = 4$) is explicit, symmetric ($\Psi_{-h} = \Psi_h^{-1}$), and locally symplectic on $(\Omega_A, \omega)$. Whenever a numerical trajectory $(\theta_k, \rho_k)$ remains inside a fixed compact subset $K$ of a single connected component of $\Omega_A$ for sufficiently small $h > 0$:
+\begin{enumerate}
+  \item For even $n = 2m \ge 4$, $X_k = \Phi_A(\theta_k, \rho_k)$ conserves every bipartition-determinant ratio (with $\det(A_{I_2 J_2}) \ne 0$) identically in exact arithmetic (up to floating-point roundoff in finite precision); for $n \ge 5$ with $\Phi_A(K) \subset V^{\mathrm{reg}}$, $X_k$ lies strictly on the exact $2n$-dimensional symplectic leaf $\mathcal{L}_{X(0)}$ (at $n = 4$ on the rank-$7$ locus of $\mathcal{D}$, $X_k$ remains on the $7$-dimensional $\mathcal{D}$-leaf but need not stay on a $6$-dimensional $\Pi$-leaf).
+  \item Backward error analysis guarantees bounded oscillatory energy error $|H_A(\theta_k,\rho_k) - H_A(\theta_0,\rho_0)| \le C h^p$ over exponentially long times $k h \le e^{c/h}$.
+\end{enumerate}
+\end{proposition}
+\ReaderInteractive{symplectic}
+
+\subsection{Relation to classical Poisson, control, and stochastic literature}\label{sec:lit}
+
+Four classical bodies of literature frame our results:
+\begin{itemize}
+  \item \emph{Higher-degree Poisson structures on matrices:} Oevel and Ragnisco~\cite{OevelRagnisco1989} and Li and Parmentier~\cite{LiParmentier1989} constructed quadratic and cubic Poisson brackets on $\gl_n$ from classical $r$-matrices solving the modified Yang--Baxter equation (where the diagonal projection $P_{\diag}$ does not restrict to $V$ because the vanishing ideal of the diagonal is not a Poisson ideal). By contrast,~\eqref{eq:trace-bracket} pairs $\diag(X\,df\,X)$ with the \emph{anticommutator} $X\,dg + dg\,X$ and lives intrinsically on the zero-diagonal space $V$.
+  \item \emph{Lie systems and matrix Riccati equations:} Unprojected matrix Riccati equations $\dot Y = A_0(t) + B_0(t)Y + YC_0(t) + YD_0(t)Y$ are canonical examples of finite-dimensional Lie systems governed by $\mathfrak{sl}_{2n}(\R)$ (and Lie--Hamilton systems when equipped with a compatible Poisson structure~\cite{Ballesteros2015}). Theorem~\ref{thm:cubic-poisson}(1) shows that removing the diagonal destroys the finite-dimensional Lie algebra ($\dim_\R\Lie_\R\{V_i, W_i\} = \infty$) while preserving a finite-rank involutive distribution (a regular Lie algebroid on $V^{\mathrm{reg}}$).
+  \item \emph{Geometric nonlinear control and signed networks:} By Sussmann's orbit theorem~\cite{Sussmann1973}, accessibility of~\eqref{eq:controlled-ode} is governed by the Lie-algebra rank condition (LARC). Whereas prior signed-network control literature focuses on linear Laplacian consensus, Theorem~\ref{thm:controllability-obstructions} establishes exact nonlinear algebraic obstructions (diagonal codimension $n(n-3)$, balanced-cut ratios, and the $(2n+4)$-dimensional single-edge closure) for quadratic structural balance.
+  \item \emph{Stochastic Hamiltonian systems on Poisson manifolds:} L\'azaro-Cam\'i and Ortega~\cite{LazaroCamiOrtega2008} proved that Stratonovich Hamiltonian SDEs on a Poisson manifold preserve symplectic leaves, whereas It\^o SDEs generally drift off leaves via the Stratonovich-to-It\^o drift correction. Theorem~\ref{thm:stochastic-confinement} shows that for~\eqref{eq:diag-sde} the correction vanishes identically for $W_k$ and remains tangent for $V_k$, yielding simultaneous It\^o and Stratonovich leaf confinement—in sharp contrast with the transverse triad noise that drives stochastic collapse to social isolates in~\cite{RuddStochastic2026}.
+\end{itemize}
+
+\section{Intrinsic Cubic Poisson Structure and Casimir Algebra}\label{sec:poisson}
+\ReaderPartOf{thm:cubic-poisson}
+\ReaderCites{RuddHamiltonian2026,Weinstein1983}
+
+We recall from~\cite{RuddHamiltonian2026} that for every $A \in \GL_n(\R)$, the map $\Phi_A : (\Omega_A, \omega) \to V$ extends real-analytically across the coordinate hyperplanes $\cos\theta_i = 0$ and in the dense rational chart $q_i = \tan\theta_i$, $r_i = \rho_i\cos^2\theta_i > 0$ ($\omega = \sum_{k=1}^n dq_k \wedge dr_k$) takes the form $\Phi_A = D_\sigma D_p^{1/2}\off(Y)D_p^{1/2} D_\sigma$ with $Y = (A + \diag(q))^{-1}$, $p_i = r_i^{-1}$, and $D_\sigma = \diag(\operatorname{sgn}(\cos\theta_i))$, satisfying
+\begin{equation}\label{eq:tangency}
+  \frac{\partial\Phi_A}{\partial r_k} = -\frac{1}{2 r_k} V_k(\Phi_A), \qquad
+  \frac{\partial\Phi_A}{\partial q_k} = -r_k W_k(\Phi_A) - Y_{kk} V_k(\Phi_A).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic-poisson}]
+By~\eqref{eq:tangency}, for any smooth $f, g \in C^\infty(V)$, the canonical Darboux bracket $\{f\circ\Phi_A, g\circ\Phi_A\}_{\mathrm{can}} = \sum_{k=1}^n \bigl(\partial_{q_k}(f\circ\Phi_A)\partial_{r_k}(g\circ\Phi_A) - \partial_{r_k}(f\circ\Phi_A)\partial_{q_k}(g\circ\Phi_A)\bigr)$ cancels $r_k$ and $Y_{kk}$ identically and yields $\{f, g\}_\Pi \circ \Phi_A$ with $\Pi(X) = \frac{1}{2}\sum_{k=1}^n W_k(X)\wedge V_k(X)$ independent of $A$; i.e., $\Pi_{\mathrm{can}}$ and $\Pi$ are $\Phi_A$-related on the dense chart $\{\cos\theta_k \ne 0\} \cap \Omega_A$ and hence on $\Omega_A$ by continuity. Consequently, the Jacobiator of $\{\cdot,\cdot\}_\Pi$ vanishes identically on $\im\Phi_A$ for every $A \in \GL_n(\R)$. Since $V \cap \GL_n(\R)$ is nonempty (witnessed by any derangement permutation matrix) and Zariski-open dense in $V$, and $\Phi_{X_0^{-1}}(0, \1) = X_0$ for every $X_0 \in V \cap \GL_n(\R)$, the polynomial Schouten--Nijenhuis bracket $[\Pi, \Pi]_S$ vanishes on $V \cap \GL_n(\R)$ and hence identically on $V$.
+
+For the coordinate bracket~\eqref{eq:coord-bracket}, $(V_k(X))_{cd} = (\delta_{kc} + \delta_{kd}) X_{cd}$ and $(W_k(X))_{ab} = X_{ak} X_{kb}$ ($a \ne b$) give
+\[
+  \sum_{k=1}^n (W_k(X))_{ab}(V_k(X))_{cd}
+  = \sum_{k=1}^n X_{ak} X_{kb}(\delta_{kc} + \delta_{kd}) X_{cd}
+  = (X_{ac} X_{cb} + X_{ad} X_{db}) X_{cd}.
+\]
+Antisymmetrizing in $(a,b) \leftrightarrow (c,d)$ yields~\eqref{eq:coord-bracket}. Identifying $df \in T_X^*V$ with the zero-diagonal matrix $(df)_{ba} = \partial f/\partial X_{ab}$ so that $\langle df, M\rangle = \tr(df\, M)$, we have
+\[
+  W_k(f) = \tr\bigl(df\, X E_{kk} X\bigr) = (X\,df\,X)_{kk}, \qquad
+  V_k(g) = \tr\bigl(dg\,(E_{kk} X + X E_{kk})\bigr) = (X\,dg + dg\,X)_{kk}.
+\]
+Summing $\frac{1}{2}(W_k(f) V_k(g) - V_k(f) W_k(g))$ over $k = 1,\dots,n$ yields~\eqref{eq:trace-bracket}.
+
+(1) The Lie-bracket relations~\eqref{eq:vw-brackets} are proved by direct differentiation in~\cite[Proposition~2.2]{RuddHamiltonian2026}. To prove that $\Lie_\R\{V_i, W_i\}$ is infinite-dimensional for every $n \ge 3$, fix three distinct indices $i, j, k \in \{1,\dots,n\}$ and define recursively $Z_1 := [W_i, W_j] = X_{ij} X_{ji}(V_i - V_j)$ and $Z_{r+1} := [[Z_r, W_i], W_j]$ for $r \ge 1$. Because $(W_i)_{ij} = (W_i)_{ji} = (W_j)_{ij} = (W_j)_{ji} = 0$, both $W_i$ and $W_j$ annihilate the scalar function $X_{ij} X_{ji}$ identically on $V$. Using $[f(X) F, G] = f(X)[F, G] - G(f) F$, we obtain by induction on $r \ge 1$ that $Z_r = 2^{r-1}(X_{ij} X_{ji})^r(V_i - V_j)$ and
+\[
+  [Z_r, W_i] = 2^r(X_{ij} X_{ji})^r W_i, \qquad
+  Z_{r+1} = 2^r(X_{ij} X_{ji})^r [W_i, W_j] = 2^r(X_{ij} X_{ji})^{r+1}(V_i - V_j)
+\]
+identically on all of $V$. Evaluating the $(i, k)$-entry of $Z_r$ on the line $X_{ij} = t$, $X_{ji} = 1$, $X_{ik} = 1$ (all other entries zero) yields $2^{r-1} t^r$. Because the monomials $\{t^r : r \ge 1\}$ are linearly independent over $\R$, the vector fields $\{Z_r : r \ge 1\} \subset \Lie_\R\{V_i, W_i\}$ are linearly independent over $\R$, proving $\dim_\R \Lie_\R\{V_i, W_i\} = \infty$ for every $n \ge 3$.
+
+(2) At $n = 2$, $W_1 = W_2 = 0$ and $V_1(X) = V_2(X) = X$ on $V$, giving generic ranks $\dim\mathcal{D}_X = 1$ and $\rk\Pi(X) = 0$. The generic rank $\dim\mathcal{D}_X = 2n$ for every $n \ge 3, n \ne 4$ (and $7$ at $n = 4$) is proved in~\cite[Lemma~4.1 and Remark~4.2]{RuddHamiltonian2026}. On $V^{\mathrm{reg}}$ ($n \ge 3, n \ne 4$), the $2n$ fields $V_1,\dots,V_n, W_1,\dots,W_n$ are linearly independent, so $\Pi(X) = \frac{1}{2}\sum_{k=1}^n W_k(X)\wedge V_k(X)$ has exact rank $2n$ (and codimension $N - 2n = n(n-3)$). At $n = 4$, $\dim\mathcal{D}_X \le 7$ identically (so $V^{\mathrm{reg}} = \emptyset$) and the rank of a skew-symmetric bivector is even, so $\rk(\Pi(X)) \le 6$. Exact Gaussian elimination over $\mathbb{Q}$ at the integer witness
+\begin{equation}\label{eq:x4-witness}
+  X_4 := \begin{pmatrix} 0 & 1 & 1 & 2 \\ -1 & 0 & 2 & 2 \\ 1 & -1 & 0 & 2 \\ 2 & 1 & -1 & 0 \end{pmatrix} \in V
+\end{equation}
+gives $\rk\Pi(X_4) = 6$ and $\dim\mathcal{D}_{X_4} = 7$ (replayed in exact rational arithmetic in \texttt{verification/\allowbreak verify.py}, Part~1), proving generic rank $\rk(\Pi) = 6$ at $n = 4$ (and hence regular symplectic foliation~\cite{Weinstein1983} on $V^{\mathrm{reg}}$ for $n \ge 5$ and on $\{\dim\mathcal{D}_X = 7\} \cap \{\rk\Pi(X) = 6\}$ at $n = 4$). Moreover, dropping any single generator from $\{V_1,\dots,V_4, W_1,\dots,W_4\}$ at $X_4$ still has $\mathbb{Q}$-rank $7$, so all eight coefficients $(a_k, b_k)$ in the unique linear relation $\sum_{k=1}^4 (a_k V_k + b_k W_k) = 0$ at $X_4$ are nonzero. Since any covector $\alpha$ produces $\Pi^\sharp(\alpha) = \frac{1}{2}\sum_{j=1}^4 (\eta_j V_j - \xi_j W_j)$ with $\xi_j = \alpha(V_j)$, $\eta_j = \alpha(W_j)$ constrained by $\sum_{j=1}^4 (a_j\xi_j + b_j\eta_j) = 0$, we have $V_k \in \im\Pi^\sharp \iff b_k = 0$ and $W_k \in \im\Pi^\sharp \iff a_k = 0$; because nonvanishing of a $7\times 7$ polynomial minor of $[\Pi^\sharp \mid v]$ defines a nonempty Zariski-open dense set (as $\rk\Pi \le 6$ identically), generically every $V_k, W_k \notin \im\Pi^\sharp$ at $n = 4$. Exact $\mathbb{Q}$-rank evaluation at $X_4$ also confirms that all six $2\times 2$ bipartition determinants are nonzero and their five ratios have Jacobian rank $5$, proving $\dim\mathcal{D}_X \le 7$ identically on $V$ by lower semicontinuity; these five ratios are Casimirs of $\Pi$ and locally cut out the $7$-dimensional leaves of $\mathcal{D}$, whereas individual determinants $\det(X_{IJ})$ are not Casimirs of $\Pi$ (since $\Pi(d\det X_{IJ}, dg) = -\frac{1}{2}\det(X_{IJ})\,\off(X^2)(g) \ne 0$ for generic $X$).
+\end{proof}
+
+\begin{remark}[Local Casimir generation in even dimensions]\label{rem:casimirs}
+For even $n = 2m \ge 4$, every balanced bipartition-determinant ratio $R_{I_1 J_1, I_2 J_2}(X) = \det(X_{I_1 J_1})/\det(X_{I_2 J_2})$ is constant on every leaf of $\mathcal{D}$~\cite[Proposition~3.1]{RuddHamiltonian2026} and therefore is a rational Casimir of $\Pi$. Outside the common zero locus of all $\det(X_{IJ})$, exact rational Jacobian evaluation at the integer witnesses $X_4$ of~\eqref{eq:x4-witness} and $X_6$ of~\eqref{eq:x6-witness} (\texttt{verification/verify.py}, Part~1) proves generic rank $5$ at $n = 4$ and $18 = 6(6-3)$ at $n = 6$, while numerical finite-difference evaluation at a generic point gives rank $40 = 8(8-3)$ at $n = 8$. Thus at $n = 6$ (and numerically at $n = 8$), locally on the open full-rank locus, these ratios form a maximal functionally independent set of smooth Casimirs (so each regular symplectic leaf is locally a single level set there); at $n = 4$, they locally cut out the $7$-dimensional leaves of $\mathcal{D}$ (leaving one additional local Casimir for the rank-$6$ Poisson structure $\Pi$).
+\end{remark}
+
+\section{Controllability Obstructions and Minimal Transverse Interventions}\label{sec:control}
+\ReaderPartOf{thm:controllability-obstructions}
+\ReaderCites{Nagano1966,Sussmann1973}
+
+We now prove Theorem~\ref{thm:controllability-obstructions} and analyze the accessibility dimensions of sparse and dense edge-control graphs.
+
+\begin{proof}[Proof of Theorem~\ref{thm:controllability-obstructions}]
+(1) When $S = \emptyset$, the right-hand side of~\eqref{eq:controlled-ode} equals $\sum_{k=1}^n d_k(t) W_k(X) + \sum_{k=1}^n \ell_k(t) V_k(X)$, which lies in $\mathcal{D}_X$ for every $t$ and every $X \in V$. By~\eqref{eq:vw-brackets} and $[fF, G] = f[F,G] - G(f)F$, the $\mathcal{O}(V)$-module $\mathcal{D}$ is closed under Lie brackets, so the pointwise evaluation of $\Lie_\R\{V_i, W_i\}$ equals $\mathcal{D}_X$ at \emph{every} $X \in V$ (including singular strata). By Nagano's theorem~\cite{Nagano1966} and Sussmann's orbit theorem~\cite{Sussmann1973}, $V$ is partitioned into maximal immersed integral manifolds of $\mathcal{D}$. Because~\eqref{eq:controlled-ode} is locally Lipschitz in $X$ with $L^1_{\mathrm{loc}}$ Lipschitz bound, local uniqueness of Carath\'eodory solutions traps $X(t)$ in $\mathcal{L}_{X(0)}$ near $t = 0$; if a putative exit time $T_*$ existed within the maximal interval of existence, applying local Carath\'eodory uniqueness on $\mathcal{L}_{X(T_*)}$ around $T_*$ would force $\mathcal{L}_{X(T_*)} = \mathcal{L}_{X(0)}$, contradicting maximality of $T_*$. Hence $X(t) \in \mathcal{L}_{X(0)}$ throughout its maximal interval of existence (dimension $2n$, codimension $n(n-3)$ on $V^{\mathrm{reg}}$ for $n \ge 5$; dimension at most $7$, codimension at least $5$ at $n = 4$).
+
+(2) Fix even $n = 2m \ge 4$ and let $(I, J) \in \mathcal{B}_0(S)$. Because $(I \times J) \cap S = \emptyset$, the submatrix $X_{IJ}$ contains no entry $(i, j) \in S$; hence the constant vector field $E_{ij}$ annihilates $\det(X_{IJ})$ for every $(i, j) \in S$:
+\[
+  E_{ij}\bigl(\det(X_{IJ})\bigr) = 0 \qquad \forall (i,j) \in S,\; \forall (I,J) \in \mathcal{B}_0(S).
+\]
+Meanwhile, for every $1 \le k \le n$, the vector field $V_k$ scales row $k$ (if $k \in I$) or column $k$ (if $k \in J$) of $X_{IJ}$ by $+1$, so $V_k(\det(X_{IJ})) = \det(X_{IJ})$ independently of $(I, J)$. For $W_k(X) = \off(X E_{kk} X)$, if $k \in I$ then row $k$ of $(W_k(X))_{IJ}$ vanishes identically (since $(W_k)_{kj} = X_{kk} X_{kj} = 0$), while for every $i \in I \setminus \{k\}$ row $i$ of $(W_k(X))_{IJ}$ equals $X_{ik}$ times row $k$ of $X_{IJ}$; by Jacobi's multilinearity formula for the derivative of a determinant, replacing any single row of $X_{IJ}$ by the corresponding row of $(W_k(X))_{IJ}$ yields a singular matrix, so $W_k(\det(X_{IJ})) \equiv 0$ identically on $V$ (and symmetrically for $k \in J$ via columns). Consequently, along every Carath\'eodory trajectory of~\eqref{eq:controlled-ode},
+\[
+  \frac{d}{dt}\det(X_{IJ}) = \Bigl(\sum_{k=1}^n \ell_k(t)\Bigr)\det(X_{IJ}) \;\text{ a.e.},\quad
+  \det(X_{IJ}(t)) = \det(X_{IJ}(0))\exp\!\Bigl(\int_0^t \sum_{k=1}^n \ell_k(s)\,ds\Bigr)
+\]
+for every $(I, J) \in \mathcal{B}_0(S)$. In particular, every hypersurface $\{\det(X_{IJ}) = 0\}$ is invariant and $\operatorname{sgn}\det(X_{IJ}(t))$ is preserved on the maximal interval of existence; because every structurally balanced state $X_{ab} = s_a s_b$ ($a \ne b$) has rank-$1$ off-diagonal block $X_{IJ} = s_I s_J^T$ and hence $\det(X_{IJ}) = 0$ for even $n \ge 4$, finite-time global controllability (or reaching structural balance in finite time from $\det(X_{IJ}(0)) \ne 0$) requires $c(S) = 0$. Whenever $\det(X_{I_2 J_2}(0)) \ne 0$, the ratio $R_{I_1 J_1, I_2 J_2}(X) = \det(X_{I_1 J_1})/\det(X_{I_2 J_2})$ is constant along the trajectory. Because $(I_1, J_1) \ne (I_2, J_2)$ have distinct matrix-entry supports $I_1 \times J_1 \ne I_2 \times J_2$, $R_{I_1 J_1, I_2 J_2}$ is non-constant on $\{\det(X_{I_2 J_2}) \ne 0\}$ (while degenerate initial points with $\det(X_{I_2 J_2}(0)) = 0$ stay trapped in the invariant zero-locus hypersurface); hence $c(S) \ge 2$ precludes full $N$-dimensional accessibility from every $X(0) \in V$.
+
+(3) Without loss of generality, relabel vertices so $(i, j) = (1, 2)$, and define the four polynomial vector fields
+\[
+  P_0(X) := E_{12}, \qquad P_L(X) := \off(X E_{12}), \qquad P_R(X) := \off(E_{12} X), \qquad P_2(X) := \off(X E_{12} X).
+\]
+We verify by direct entrywise differentiation that every pairwise Lie bracket among $V_k$, $W_k$, $P_0$, $P_L$, $P_R$, and $P_2$ lies in $\mathcal{D}^{(1,2)} = \mathcal{D} + \operatorname{span}\{P_0, P_L, P_R, P_2\}$:
+\begin{itemize}
+  \item \emph{Brackets with $V_k$ ($1 \le k \le n$):} Since $V_k$ counts the degree in row and column $k$,
+  \begin{align*}
+    [P_0, V_k] &= (\delta_{k1} + \delta_{k2}) P_0, &
+    [P_L, V_k] &= (-\delta_{k1} + \delta_{k2}) P_L, \\
+    [P_R, V_k] &= (\delta_{k1} - \delta_{k2}) P_R, &
+    [P_2, V_k] &= -(\delta_{k1} + \delta_{k2}) P_2.
+  \end{align*}
+  \item \emph{Brackets among $P_0, P_L, P_R, P_2$:} Because $E_{12}^2 = 0$, $E_{12} X E_{12} = X_{21} E_{12}$, and $X_{11} = X_{22} = 0$, direct differentiation gives
+  \begin{align*}
+    [P_0, P_L] = [P_0, P_R] &= [P_0, P_2] = [P_L, P_R] = 0, \\
+    [P_L, P_2] &= -X_{21} P_L, \qquad [P_R, P_2] = -X_{21} P_R.
+  \end{align*}
+  \item \emph{Brackets with $W_k$ ($1 \le k \le n$):} For $P_0 = E_{12}$, $[P_0, W_k] = \off(E_{12} E_{kk} X + X E_{kk} E_{12}) = \delta_{k2} P_R + \delta_{k1} P_L$. For $P_L, P_R, P_2$, entrywise expansion using $X_{kk} = 0$ and the diagonal projection $\off$ yields, for $k \in \{1, 2\}$,
+  \begin{align*}
+    [P_L, W_1] &= 0, & [P_L, W_2] &= -X_{21} V_2 + X_{12} X_{21} P_0 + P_2, \\
+    [P_R, W_1] &= -X_{21} V_1 + X_{12} X_{21} P_0 + P_2, & [P_R, W_2] &= 0, \\
+    [P_2, W_1] &= X_{12} X_{21} P_L, & [P_2, W_2] &= X_{12} X_{21} P_R,
+  \end{align*}
+  and for every $k \ge 3$ (for example, for $a \ne b$, $([P_2, W_k])_{ab} = (P_2)_{ak} X_{kb} + X_{ak}(P_2)_{kb} - (W_k)_{a1} X_{2b} - X_{a1}(W_k)_{2b}$ simplifies via $(P_2)_{ak} = X_{a1} X_{2k}(1-\delta_{ak})$ and $(W_k)_{a1} = X_{ak} X_{k1}(1-\delta_{a1})$, cancelling the first pair away from $a = k, b = 2$ and the second away from $b = k, a = 1$),
+  \begin{align*}
+    [P_L, W_k] &= X_{1k} X_{k1} P_0, \qquad [P_R, W_k] = X_{2k} X_{k2} P_0, \\
+    [P_2, W_k] &= -X_{2k} X_{k1} V_k + X_{2k} X_{k2} P_L + X_{1k} X_{k1} P_R.
+  \end{align*}
+\end{itemize}
+Every bracket closes inside $\mathcal{D}^{(1,2)}$ (all $20$ closed-form identities independently confirmed numerically to observed error $< 10^{-9}$, asserted $< 10^{-8}$, at $n = 4, 5, 6$ in \texttt{verification/verify.py}, Part~2). Hence $\mathcal{D}^{(1,2)}$ is involutive of rank at most $2n + 4$ on $V$. At $n = 4$, the four avoided bipartitions for $S = \{(1,2)\}$ are $(\{1,2\},\{3,4\})$, $(\{2,3\},\{1,4\})$, $(\{2,4\},\{1,3\})$, and $(\{3,4\},\{1,2\})$; at the integer witness $X_4$ of~\eqref{eq:x4-witness}, exact Gaussian elimination over $\mathbb{Q}$ (\texttt{verification/verify.py}, Part~1) confirms that $\det((X_4)_{\{1,2\}\{3,4\}}) = -2 \ne 0$ and the Jacobian of the three ratios has rank $3$. Because $P_L = [P_0, W_1]$, $P_R = [P_0, W_2]$, and $P_2 = [P_L, W_2] + X_{21}V_2 - X_{12}X_{21}P_0$ lie in the $C^\infty$-module of iterated brackets of $\{P_0, V_k, W_k\}$, every generator of $\mathcal{D}^{(1,2)}$ annihilates all three ratios on $\{\det(X_{\{1,2\}\{3,4\}}) \ne 0\}$. Thus $\dim\mathcal{D}^{(1,2)}_X \le 12 - 3 = 9$ on a dense open subset of $V$, and hence $\dim\mathcal{D}^{(1,2)}_X \le 9$ for all $X \in V$ by lower semicontinuity of matrix rank. For every $n \ge 5$, $N - (2n + 4) = (n - 4)(n + 1) > 0$. By Nagano's and Sussmann's orbit theorems~\cite{Nagano1966,Sussmann1973} (with the same Carath\'eodory uniqueness argument as in part~(1)), no single directed edge control can restore controllability on $V$ for any $n \ge 4$.
+\end{proof}
+
+\ReaderFigure{Schematic of the balanced-cut controllability obstruction for n = 6 agents. A directed edge-control set S leaves c(S) ordered balanced bipartitions with no edge directed from I to J, conserving every pairwise determinant ratio among those c(S) avoided cuts. A single edge closes an involutive 16-dimensional distribution, a 3-path leaves c(S) = 4 cuts (27 of 30 dimensions), and a directed Hamiltonian path of 5 edges reduces c(S) to 1 and restores full 30-dimensional accessibility at a sampled initial point.}
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  v/.style={circle, draw=black, inner sep=1.4pt, minimum size=15pt, font=\scriptsize},
+  box/.style={draw=black, rounded corners=2pt, align=center, inner sep=4pt, font=\scriptsize}
+]
+  % Left: 1 edge (1,2)
+  \node[font=\footnotesize\bfseries] at (0, 1.85) {Single edge $E_{12}$ ($16/30$)};
+  \foreach \k/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+    \node[v] (a\k) at (\ang:1.15) {$\k$};
+  }
+  \draw[->, very thick] (a1) -- (a2);
+  \draw[dashed, black!55] (-1.35, -0.1) -- (1.35, -0.1);
+  \node[font=\scriptsize, align=center] at (0, -1.92) {$c(S) = 14$ avoided cuts\\involutive $\mathcal{D}^{(1,2)}$ ($\dim \le 2n{+}4$)};
+
+  % Middle: 3-path
+  \begin{scope}[xshift=4.6cm]
+  \node[font=\footnotesize\bfseries] at (0, 1.85) {$3$-path ($27/30$)};
+  \foreach \k/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+    \node[v] (b\k) at (\ang:1.15) {$\k$};
+  }
+  \draw[->, very thick] (b1) -- (b2);
+  \draw[->, very thick] (b2) -- (b3);
+  \draw[->, very thick] (b3) -- (b4);
+  \node[font=\scriptsize, align=center] at (0, -1.92) {$c(S) = 4$ avoided cuts\\$30 - (4{-}1) = 27$ exact};
+  \end{scope}
+
+  % Right: Hamiltonian path
+  \begin{scope}[xshift=9.2cm]
+  \node[font=\footnotesize\bfseries] at (0, 1.85) {Hamiltonian path ($30/30$)};
+  \foreach \k/\ang in {1/90, 2/30, 3/-30, 4/-90, 5/-150, 6/150} {
+    \node[v] (c\k) at (\ang:1.15) {$\k$};
+  }
+  \foreach \i/\j in {1/2, 2/3, 3/4, 4/5, 5/6} {
+    \draw[->, very thick] (c\i) -- (c\j);
+  }
+  \node[font=\scriptsize, align=center] at (0, -1.92) {$c(S) = 1$ avoided cut\\LARC verified at sampled $X_0$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Balanced-cut controllability law at $n = 6$ ($N = 30$). Every pair of avoided balanced cuts yields an invariant ratio (whose functional independence is verified in exact rational arithmetic for out-stars, $2$-paths, and $3$-paths); a directed Hamiltonian path of $n - 1$ edges reduces $c(S)$ to $1$ and achieves full $30$-dimensional accessibility at the sampled test point (while crossing the remaining $\{\det(X_{IJ}) = 0\}$ hypersurface requires $c(S) = 0$).}
+\label{fig:cut-obstruction}
+\end{figure}
+
+Table~\ref{tab:orbit-dims} summarizes the Sussmann orbit lower bounds computed via matched $8$-substep variational pullback at a sampled initial point $X_0$ (\texttt{verification/verify.py}, Part~3) across $n \in \{4, 5, 6\}$. At $n = 6$, exact rational Jacobian-rank checks at the integer witness $X_6$ of~\eqref{eq:x6-witness} (\texttt{verification/verify.py}, Part~1) prove that the avoided-cut ratios have functional rank $9$ for out-stars, $7$ for $2$-paths, and $3$ for $3$-paths, establishing the exact upper bounds $21, 23, 27$ (similarly, at $n = 4$ all six cuts are nonzero at $X_4$, so the out-star and $2$-path upper bounds $10, 11$ follow immediately from $X_4$ by subset). These numerical lower bounds match the proven upper bounds on $18$ of the $19$ checked entries (strong numerical agreement with exact orbit dimensions); at odd $n = 5$ ($N = 20$), an out-star reaches numerical lower bound $17/20$ (no analytic upper bound is proved here), while a $2$-path $\{(1,2), (2,3)\}$ already achieves full $20/20$ accessibility. For each $n \in \{4, 5, 6\}$, a sampled dense matrix control $u(t) U$ ($U \in V$) achieves full $N$-dimensional LARC at $X_0$.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Control set $S$ (added to $D(t), L(t)$) & $n=4$ ($N=12$) & $n=5$ ($N=20$) & $n=6$ ($N=30$) & $c(S)$ at $n=6$ \\
+\midrule
+None ($\mathcal{D}$ only) & $7/12$ & $10/20$ & $12/30$ & $20$ \\
+Single edge $E_{12}$ & $9/12$ & $14/20$ & $16/30$ & $14$ \\
+Out-star $\{(1,k) : 2 \le k \le n\}$ & $10/12$ & $17/20^*$ & $21/30$ & $10$ \\
+$2$-path $\{(1,2), (2,3)\}$ & $11/12$ & $20/20$ & $23/30$ & $8$ \\
+$3$-path $\{(1,2), (2,3), (3,4)\}$ & $12/12$ & $20/20^\dagger$ & $27/30$ & $4$ \\
+Directed Hamiltonian path ($n-1$ edges) & $12/12$ & $20/20$ & $30/30$ & $1$ \\
+Single sampled dense control $u(t) U$ & $12/12$ & $20/20$ & $30/30$ & --- \\
+\bottomrule
+\end{tabular}
+\caption{Sussmann orbit lower bounds for~\eqref{eq:controlled-ode} from matched $8$-substep variational pullback (\texttt{verification/verify.py}, Part~3; $19$ checked entries: at $n=4$ the $3$-path coincides with the Hamiltonian path, and at $n=5$ ($\dagger$) the $3$-path follows by monotonicity from the $2$-path) compared against proven upper bounds ($*$ at $n=5$ out-star, $17/20$ is a numerical lower bound without a proven upper bound).}
+\label{tab:orbit-dims}
+\end{table}
+
+\section{Stochastic Leaf Confinement: Itô versus Stratonovich}\label{sec:sde}
+\ReaderPartOf{thm:stochastic-confinement}
+\ReaderCites{RuddStochastic2026,LazaroCamiOrtega2008}
+
+We now prove Theorem~\ref{thm:stochastic-confinement}, bridging the deterministic Poisson foliation to the stochastic structural-balance collapse phenomenon of~\cite{RuddStochastic2026}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:stochastic-confinement}]
+(1) For each $1 \le k \le n$ and any off-diagonal entry $(a, b)$ ($a \ne b$), $(V_k(X))_{ab} = (\delta_{ka} + \delta_{kb}) X_{ab}$. Because $a \ne b$, the indicator $\delta_{ka} + \delta_{kb}$ takes values in $\{0, 1\}$, so $(\delta_{ka} + \delta_{kb})^2 = \delta_{ka} + \delta_{kb}$; since $V_k$ is linear in $X$, this gives $DV_k(X)[V_k(X)] = V_k(V_k(X)) = V_k(X)$.
+
+For $W_k(X) = \off(X E_{kk} X)$, note that every entry of $W_k(X)$ in row $k$ or column $k$ vanishes identically because $X_{kk} = 0$: $(W_k(X))_{ak} = X_{ak} X_{kk} = 0$ and $(W_k(X))_{kb} = X_{kk} X_{kb} = 0$. Therefore, at any off-diagonal entry $(a, b)$,
+\[
+  \bigl(DW_k(X)[W_k(X)]\bigr)_{ab}
+  = (W_k(X))_{ak} X_{kb} + X_{ak} (W_k(X))_{kb} = 0 + 0 = 0,
+\]
+proving $DW_k(X)[W_k(X)] \equiv 0$ identically on $V$.
+
+For an It\^o SDE $dX = f(t, X)\,dt + \sum_\alpha g_\alpha(t, X)\,dW_\alpha$ driven by independent Brownian motions with $g_\alpha(t, X) = \eta_\alpha(t) G_\alpha(X)$ where each $\eta_\alpha$ is a continuous semimartingale satisfying $d\langle\eta_\alpha, W_\alpha\rangle = 0$, the Stratonovich equivalent is $dX = \bigl(f - \frac{1}{2}\sum_\alpha \eta_\alpha^2 DG_\alpha[G_\alpha]\bigr)\,dt + \sum_\alpha \eta_\alpha G_\alpha\circ dW_\alpha$. Applying~\eqref{eq:ito-exact} to~\eqref{eq:diag-sde} yields the Stratonovich form
+\begin{equation}\label{eq:strat-sde}
+  dX = \Bigl(\off(X D(t) X) + \tilde L(t) X + X \tilde L(t)\Bigr)\,dt
+       + \sum_{k=1}^n \sigma_k(t) V_k(X)\circ dB_k
+       + \sum_{k=1}^n \tau_k(t) W_k(X)\circ d\tilde B_k,
+\end{equation}
+where $\tilde L(t) := L(t) - \frac{1}{2}\diag(\sigma_1(t)^2,\dots,\sigma_n(t)^2)$ remains diagonal.
+
+(2) On $V^{\mathrm{reg}}$ (for $n \ge 5$, or on the rank-$7$ locus of $\mathcal{D}$ at $n = 4$), Frobenius's theorem provides local flat coordinate charts $U$ with coordinates $(y, z)$ in which $\mathcal{D} = \operatorname{span}\{\partial_{y_1},\dots,\partial_{y_d}\}$ ($d = 2n$ for $n \ge 5$, $d = 7$ at $n = 4$), so every transverse coordinate $z_j$ satisfies $V_k(z_j) = W_k(z_j) = 0$ identically on $U$. For any smooth function $f$ annihilated by $\mathcal{D}$ on $U$, applying $V_k$ and $W_k$ a second time gives
+\begin{align*}
+  D^2 f[V_k, V_k] &= V_k(V_k(f)) - Df[DV_k[V_k]] = 0 - V_k(f) = 0, \\
+  D^2 f[W_k, W_k] &= W_k(W_k(f)) - Df[DW_k[W_k]] = 0 - 0 = 0
+\end{align*}
+by~\eqref{eq:ito-exact}. Independence of $(B_1,\dots,B_n, \tilde B_1,\dots,\tilde B_n)$ is essential here, as it eliminates all cross-quadratic-variation terms $D^2 f[V_k, V_j]$, $D^2 f[W_k, W_j]$, and $D^2 f[V_k, W_j]$ for $k \ne j$ (interestingly, $D^2 f[V_k, W_k] \equiv 0$ identically even for $j = k$, since row $k$ and column $k$ of $W_k$ vanish). Fix a countable deterministic open cover $\{O_\nu\}_{\nu=1}^\infty$ of $V^{\mathrm{reg}}$ (or the rank-$7$ locus at $n = 4$) with $O_\nu \Subset W_\nu \Subset U_\nu$ compactly contained in Frobenius coordinate cubes $U_\nu$, extend each chart's transverse coordinates $z_j^{(\nu)}$ smoothly via a cutoff $\chi_\nu \in C_c^\infty(U_\nu)$ equal to $1$ on a neighborhood of $\overline{W_\nu}$, and define stopping times inductively by $\sigma_0 := 0$, $\nu_r := \min\{\nu : X(\sigma_r) \in O_\nu\}$, and $\sigma_{r+1} := \inf\{t \ge \sigma_r : X(t) \notin W_{\nu_r}\} \wedge \tau_{\mathrm{reg}} \wedge \tau_{\mathrm{exp}}$ (setting $\sigma_{r+1} := \sigma_r$ on $\{\sigma_r \ge \tau_{\mathrm{reg}}\wedge\tau_{\mathrm{exp}}\}$). On each stochastic interval $[\sigma_r, \sigma_{r+1}]$, It\^o's formula (for general locally bounded progressively measurable coefficients) or the Stratonovich chain rule~\cite{LazaroCamiOrtega2008} (for~\eqref{eq:strat-sde} or~\eqref{eq:diag-sde} with $\circ dB_k, \circ d\tilde B_k$) gives $dz_j^{(\nu_r)}(X(t)) = 0$ almost surely. Because only countably many pairs $(r, \nu)$ occur and sample-path continuity prevents $\sigma_r$ from accumulating strictly before $\tau_{\mathrm{reg}} \wedge \tau_{\mathrm{exp}}$ (as $X([0, \sigma_\infty])$ is covered by finitely many $O_1,\dots,O_M$ with positive step distance $\min_{\nu\le M}\operatorname{dist}(\overline{O_\nu},\partial W_\nu) > 0$), $X(t)$ stays almost surely in $\mathcal{L}_{X(0)}$ up to $\tau_{\mathrm{reg}} \wedge \tau_{\mathrm{exp}}$. At $n = 4$, choose local Weinstein Casimirs $C_1,\dots,C_6$ with $C_1,\dots,C_5$ given by the five determinant ratios (annihilated by $\mathcal{D}$); then every $v \in \mathcal{D} \setminus \im\Pi^\sharp$ satisfies $v(C_6) \ne 0$, so by independence of $(B_k, \tilde B_k)$, $d\langle C_6(X)\rangle_t = \sum_{k=1}^4 \bigl(\sigma_k^2(V_k(C_6))^2 + \tau_k^2(W_k(C_6))^2\bigr)\,dt > 0$ whenever $\sum_{k=1}^4(\sigma_k^2 + \tau_k^2) > 0$ on a positive-measure subset before leaving the generic locus where all $V_k, W_k \notin \im\Pi^\sharp$ (proved via $X_4$ in Section~\ref{sec:poisson}), driving $X(t)$ off the $6$-dimensional $\Pi$-leaf a.s.\ while staying on the $7$-dimensional $\mathcal{D}$-leaf. For every even $n = 2m \ge 4$, $D^2(\det X_{IJ})[V_k, V_k] = D^2(\det X_{IJ})[W_k, W_k] = 0$, so $\det(X_{IJ}(t)) = \det(X_{IJ}(0))\exp\bigl(\int_0^t (\sum_k \ell_k - \frac{1}{2}\sum_k \sigma_k^2)\,ds + \int_0^t \sum_k \sigma_k\,dB_k\bigr)$ is a constant multiple of a Dol\'eans--Dade exponential (in the Stratonovich interpretation of~\eqref{eq:diag-sde}, the $-\frac{1}{2}\sum_k \sigma_k^2$ term cancels); thus $\{\det(X_{I_2 J_2}) \ne 0\}$ is never exited before $\tau_{\mathrm{exp}}$ and every ratio $R = \det(X_{I_1 J_1})/\det(X_{I_2 J_2})$ is conserved pathwise almost surely up to $\tau_{\mathrm{exp}}$.
+
+(3) If $X_0 \in V^{\mathrm{reg}}$ ($n \ge 5$) or $X_0$ lies in the rank-$7$ locus of $\mathcal{D}$ ($n = 4$; $n = 3$ is vacuous since $\mathcal{D}_{X_0} = T_{X_0}V$) and $G : V \to V$ is continuous with $G(X_0) \notin \mathcal{D}_{X_0}$, then in a local Frobenius chart $U$ with coordinates $(y, z)$ near $X_0$, some transverse component $G_z(X_0)_j \ne 0$. For any continuous semimartingale solution $X(t)$, continuity of $G$ and $X$ yields a stopping time $\tau > 0$ a.s.\ (bounded by the exit time from $U$) such that $(G_z(X_s)_j)^2 \ge \frac{1}{2}(G_z(X_0)_j)^2 > 0$ on $[0, \tau]$, so $\langle z_j\rangle_t = \int_0^t (G_z(X_s)_j)^2\,ds$ is strictly increasing on $[0, \tau]$. Setting $\sigma := \inf\{t \in (0,\tau] : z_j(t) \ne z_j(0)\}$ ($\inf\emptyset := \tau$), locality of quadratic variation on $\{\sigma > q\}$ ($q \in \mathbb{Q}_{>0}$) implies $\langle z_j\rangle_{t \wedge \sigma} = 0$ a.s., forcing $\sigma = 0$ a.s. Because a regular foliation leaf $\mathcal{L}_{X_0}$ on an open subset of $\R^N$ is second-countable and meets $U$ in at most countably many plaques, $z_j(\mathcal{L}_{X_0} \cap U)$ is countable whereas $z_j([0, \varepsilon])$ contains a nondegenerate interval by continuity for every $\varepsilon > 0$; hence $X(t)$ exits $\mathcal{L}_{X_0}$ immediately almost surely (and identically for multi-dimensional independent noise with some component outside $\mathcal{D}_{X_0}$).
+\end{proof}
+
+In \texttt{verification/verify.py} (Part~4), integrating the Stratonovich-converted SDE~\eqref{eq:strat-sde} at $n = 6$ ($D = I$, $L = 0$, $T = 0.08$, $\sigma_k = \tau_k = 0.25$, $400$ Heun steps, $\Delta t = 2\times 10^{-4}$) yields bipartition-determinant ratio drift $1.36\times 10^{-6}$ (discretization and roundoff error), compared with $4.00\times 10^{-1}$ under isotropic off-diagonal noise with the same scalar multiplier $0.25$. This directly explains why isotropic or triad noise in~\cite{RuddStochastic2026} breaks the deterministic Hamiltonian barrier and drives collapse, whereas arbitrary random fluctuations in agent influence rates $D(t)$ or agent scalings $L(t)$ cannot escape the leaf.
+
+\section{Explicit Separable Symplectic Splitting Integrators}\label{sec:symplectic}
+\ReaderPartOf{prop:separable-symplectic}
+\ReaderCites{Hairer2006,RuddHamiltonian2026}
+
+For long-time integration of bounded quasi-periodic trajectories on $V$, generic ambient integrators (such as RK4 in $N = n(n-1)$ variables) slowly drift off the $2n$-dimensional symplectic leaf, violating Casimir invariants and introducing secular energy drift. Proposition~\ref{prop:separable-symplectic} provides an exact, explicit, $2n$-dimensional alternative.
+
+\begin{proof}[Proof of Proposition~\ref{prop:separable-symplectic}]
+The Hamiltonian~\eqref{eq:sep-H} splits as $H_A(\theta, \rho) = T(\rho) + U_A(\theta)$ with $T$ independent of $\theta$ and $U_A$ independent of $\rho$. In the rational chart $q_i = \tan\theta_i, r_i = \rho_i\cos^2\theta_i$, $H_A(q, r) = -\sum_k \log r_k - 2\log|\det(A+\diag(q))|$, so $\partial_{r_k} H_A = -r_k^{-1}$ and $\partial_{q_k} H_A = -2 Y_{kk}$; by~\eqref{eq:tangency}, $d\Phi_A(X_{H_A}) = \sum_k (\partial_{r_k} H_A\,\partial_{q_k}\Phi_A - \partial_{q_k} H_A\,\partial_{r_k}\Phi_A) = \sum_k W_k(\Phi_A) = \off(\Phi_A^2)$ on the dense chart and hence on $\Omega_A$ by continuity. Under $\omega = \sum_{i=1}^n d\theta_i \wedge d\rho_i$ ($\iota_{X_H}\omega = dH$), the Hamiltonian vector fields of $T$ and $U_A$ are
+\[
+  X_T(\theta, \rho) = (-\rho^{-1}, 0), \qquad
+  X_{U_A}(\theta, \rho) = (0, -\nabla U_A(\theta)),
+\]
+where $\rho^{-1} := (\rho_1^{-1},\dots,\rho_n^{-1})$ and $(\nabla U_A(\theta))_i = -2\bigl((-S(\theta)A + C(\theta))(C(\theta)A + S(\theta))^{-1}\bigr)_{ii}$. Both vector fields are constant along their own flows, so their exact time-$h$ flows $\Phi_h^T(\theta,\rho) = (\theta - h\rho^{-1}, \rho)$ and $\Phi_h^U(\theta,\rho) = (\theta, \rho - h\nabla U_A(\theta))$ are explicit and locally symplectic on open subsets of $(\Omega_A, \omega)$ (mapping any compact $K \subset \Omega_A$ into a compact $K' \Subset \Omega_A$ in the same connected component for sufficiently small $|h|$). Any consistent composition $\Psi_h = \Phi_{c_s h}^U \circ \Phi_{d_{s-1} h}^T \circ \cdots \circ \Phi_{c_1 h}^U$ of order $p$ with $\sum c_k = \sum d_k = 1$ (such as second-order St\"ormer--Verlet, $p = 2$, $c_1 = c_2 = \frac{1}{2}, d_1 = 1$, or fourth-order Yoshida~\cite{Hairer2006}, $p = 4$, $w_1 = (2 - 2^{1/3})^{-1}$, $w_0 = -2^{1/3} w_1$, $c = (\frac{w_1}{2}, \frac{w_0+w_1}{2}, \frac{w_0+w_1}{2}, \frac{w_1}{2})$, $d = (w_1, w_0, w_1)$) is locally symplectic and symmetric ($\Psi_{-h} = \Psi_h^{-1}$) whenever the coefficients are palindromic.
+
+For even $n = 2m \ge 4$, Jacobi's complementary minor theorem~\cite[Proposition~3.1]{RuddHamiltonian2026} gives $\det((\Phi_A(\theta,\rho))_{IJ}) = (-1)^m \operatorname{sgn}\det(C(\theta)A+S(\theta))\, e^{H_A(\theta,\rho)/2}\det(A_{IJ})$ on $\Omega_A$ (since $J^c = I$, $I^c = J$, and $\sum I + \sum J \equiv m \pmod{2}$ makes the sign independent of $(I, J)$ and constant on each connected component), so every bipartition-determinant ratio with $\det(A_{I_2 J_2}) \ne 0$ depends only on $A$ and is conserved identically in exact arithmetic along any $(\theta_k,\rho_k) \in \Omega_A$ (up to floating-point roundoff). Globally across $\{\cos\theta_k = 0\}$, the tangency relations~\eqref{eq:tangency} extend smoothly to $\partial_{\rho_k}\Phi_A = -\frac{1}{2\rho_k}V_k(\Phi_A)$ and $\partial_{\theta_k}\Phi_A = -\rho_k W_k(\Phi_A) - ((-S(\theta)A+C(\theta))(C(\theta)A+S(\theta))^{-1})_{kk} V_k(\Phi_A) \in \mathcal{D}_{\Phi_A}$; hence for $n \ge 5$, if $(\theta_k, \rho_k)$ stays in a compact subset $K$ of one connected component of $\Omega_A$ with $\Phi_A(K) \subset V^{\mathrm{reg}}$, $\Phi_A$ maps that component of $K$ into the single $2n$-dimensional symplectic leaf $\mathcal{L}_{X(0)}$. At $n = 4$ on the rank-$7$ locus of $\mathcal{D}$, $d\Phi_A(X_{U_A}) = \sum_{k=1}^4 \frac{\partial_{\theta_k} U_A}{2\rho_k} V_k$ and $d\Phi_A(X_T) = \off(X^2) - d\Phi_A(X_{U_A})$ (with $\off(X^2) \in \im\Pi^\sharp$) lie in $\mathcal{D}$ but generically outside $\im\Pi^\sharp$ (whenever $\sum_k b_k \frac{\partial_{\theta_k} U_A}{2\rho_k} \ne 0$), so iterates stay on the $7$-dimensional $\mathcal{D}$-leaf rather than a $6$-dimensional $\Pi$-leaf. Finally, lifting to $\R^n \times \R_{>0}^n$ with periodic $U_A$, backward error analysis~\cite[Theorem~IX.8.1]{Hairer2006} guarantees $|H_A(\theta_k,\rho_k) - H_A(\theta_0,\rho_0)| \le C h^p$ for $k h \le e^{c/h}$ whenever the numerical trajectory remains in $K$ for sufficiently small $h > 0$.
+\end{proof}
+
+Table~\ref{tab:symplectic} compares explicit St\"ormer--Verlet (SV2) and fourth-order Yoshida (Y4) in $2n = 12$ variables against ambient RK4 in $N = 30$ variables on a quasi-periodic trajectory near the rational Cayley witness $S_6$ of~\cite{RuddHamiltonian2026} ($n = 6$, $T = 400$, $\Delta t = 0.025$, $16{,}000$ steps; \texttt{verification/verify.py}, Part~5; energy error is monitored at every step while Casimir error is measured at $T = 400$ and pure integration loops are timed separately on our test machine—wall times depend on hardware and BLAS). Both symplectic splittings preserve all $20$ normalized bipartition-determinant components (representing $18$ independent Casimirs at $n = 6$) to observed machine precision ($2.22\times 10^{-16}$ and $5.55\times 10^{-17}$, asserted $< 10^{-14}$), over five orders of magnitude tighter than ambient RK4 ($8.49\times 10^{-11}$), with bounded energy error ($4.55\times 10^{-9}$ for Y4) and comparable runtime.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Method & State dim & Max $|\Delta H_A|$ & Casimir error ($T=400$) & Reference time \\
+\midrule
+Explicit St\"ormer--Verlet (SV2) & $2n = 12$ & $5.77\times 10^{-6}$ & $2.22\times 10^{-16}$ & $0.16\text{ s}$ \\
+Explicit Yoshida-4 (Y4) & $2n = 12$ & $4.55\times 10^{-9}$ & $5.55\times 10^{-17}$ & $0.46\text{ s}$ \\
+Ambient RK4 on $V$ & $N = 30$ & --- & $8.49\times 10^{-11}$ & $0.20\text{ s}$ \\
+\bottomrule
+\end{tabular}
+\caption{Long-time integration benchmark on a quasi-periodic orbit near $S_6$ ($n = 6$, $T = 400$, $\Delta t = 0.025$, \texttt{verification/verify.py}, Part~5). Both explicit symmetric symplectic splittings conserve all Casimir ratios to machine precision.}
+\label{tab:symplectic}
+\end{table}
+
+\section{Conclusion and Open Problems}\label{sec:conclusion}
+
+The zero-diagonal projection of asymmetric structural balance endows $V = \{X_{ii} = 0\}$ with an intrinsic cubic anticommutator Poisson structure $\Pi(X) = \frac{1}{2}\sum_{k=1}^n W_k(X)\wedge V_k(X)$ whose regular $2n$-dimensional symplectic leaves (for $n \ge 5$) impose rigid obstructions on both deterministic control and stochastic noise. Three concrete problems remain open:
+\begin{enumerate}
+  \item \emph{Explicit Casimir generators for odd $n \ge 5$ (and the sixth Casimir at $n = 4$):} While projective bipartition-determinant ratios locally generate all $n(n-3)$ Casimirs at even $n = 6, 8$ (and cut out the $5$-codimension $\mathcal{D}$-leaves at $n = 4$, leaving one additional local Casimir of the rank-$6$ Poisson structure $\Pi$), finding explicit rational Casimir generators for odd $n \ge 5$ (codimension $10$ at $n = 5$) remains open.
+  \item \emph{Exact sharpness of the balanced-cut formula for general digraphs:} Proving analytically when $\dim\Lie(\mathcal{D} \cup \{E_{ij} : (i,j)\in S\}) = N - \max(0, c(S)-1)$ holds for general directed graphs $S$ (and classifying the odd-$n$ minimal edge-control graphs, where a $2$-path suffices at $n = 5$).
+  \item \emph{Global stabilization via minimal edge feedback:} Designing explicit feedback laws $u_{ij}(X)$ on a minimal cut-hitting digraph with $c(S) = 0$ (such as a directed Hamiltonian cycle, or a single dense actuator $U$) that globally steer asymmetric networks out of the quasi-periodic KAM region into structural balance in finite time—and characterizing asymptotic stabilization under a directed Hamiltonian path ($c(S) = 1$), which cannot cross $\{\det(X_{IJ}) = 0\}$ in finite time.
+\end{enumerate}
+
+\appendix
+\section{Computational Verification and Exact Rational Witnesses}\label{app:verification}
+
+The $n = 6$ integer witness used in exact rational Gaussian elimination (\texttt{verification/verify.py}, Part~1) to prove generic bipartition-determinant ratio Jacobian ranks $18$ (no edge controls), $9$ (out-star), $7$ ($2$-path), and $3$ ($3$-path) is
+\begin{equation}\label{eq:x6-witness}
+  X_6 := \begin{pmatrix}
+    0 & 1 & -1 & 2 & 1 & -1 \\
+    -1 & 0 & 2 & 1 & -1 & 3 \\
+    2 & -1 & 0 & 1 & 2 & 1 \\
+    1 & 2 & -1 & 0 & 1 & -2 \\
+    -1 & 1 & 2 & -1 & 0 & 1 \\
+    1 & -2 & 1 & 2 & -1 & 0
+  \end{pmatrix} \in V.
+\end{equation}
+All main structural theorems (Theorems~\ref{thm:cubic-poisson}--\ref{thm:stochastic-confinement} and Proposition~\ref{prop:separable-symplectic}) are proved analytically in the text, with the exact $\mathbb{Q}$ Gaussian-elimination checks on $X_4$ of~\eqref{eq:x4-witness} and $X_6$ of~\eqref{eq:x6-witness}, the numerical checks ($n = 8$ Casimir rank, all $20$ closed-form brackets of $\mathcal{D}^{(1,2)}$, matched $8$-substep Sussmann orbit lower bounds in Table~\ref{tab:orbit-dims}, It\^o--Stratonovich SDE leaf confinement vs.\ transverse noise), and the symplectic splitting benchmark in Table~\ref{tab:symplectic} replayed in roughly three seconds via {\small\texttt{uv run --no-project --with numpy python3 verification/verify.py}}. The SHA-256 digest of \texttt{verification/\allowbreak MANIFEST.sha256} is {\small\texttt{40b03c00\allowbreak 25fe2c94\allowbreak 8248aace\allowbreak 5408cccd\allowbreak 20572b96\allowbreak b828b109\allowbreak a83c5beb\allowbreak 69ea6445}}.
+
+\input{disclosure}
+
+\begin{thebibliography}{99}
+
+\bibitem{Ballesteros2015}
+\'A.~Ballesteros, A.~Blasco, F.~J. Herranz, J.~de~Lucas, and C.~Sard\'on,
+\emph{Lie--Hamilton systems on the plane: applications and superposition rules},
+J. Phys. A \textbf{48} (2015), no.~34, 345202.
+
+\bibitem{CFPB2021}
+P.~Cisneros-Velarde, N.~E. Friedkin, A.~V. Proskurnikov, and F.~Bullo,
+\emph{Structural balance via gradient flows over signed graphs},
+IEEE Trans. Automat. Control \textbf{66} (2021), no.~7, 3169--3183.
+
+\bibitem{Hairer2006}
+E.~Hairer, C.~Lubich, and G.~Wanner,
+\emph{Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations},
+2nd ed., Springer Series in Computational Mathematics, vol.~31, Springer, Berlin, 2006.
+
+\bibitem{Heider1946}
+F.~Heider,
+\emph{Attitudes and cognitive organization},
+J. Psychol. \textbf{21} (1946), no.~1, 107--112.
+
+\bibitem{LazaroCamiOrtega2008}
+J.-A.~L\'azaro-Cam\'i and J.-P.~Ortega,
+\emph{Stochastic Hamiltonian dynamical systems},
+Rep. Math. Phys. \textbf{61} (2008), no.~1, 65--122.
+
+\bibitem{LiParmentier1989}
+L.-C.~Li and S.~Parmentier,
+\emph{Nonlinear Poisson structures and $r$-matrices},
+Comm. Math. Phys. \textbf{125} (1989), no.~4, 545--563.
+
+\bibitem{Marvel2011}
+S.~A. Marvel, J.~Kleinberg, R.~D. Kleinberg, and S.~H. Strogatz,
+\emph{Continuous-time model of structural balance},
+Proc. Natl. Acad. Sci. USA \textbf{108} (2011), no.~5, 1771--1776.
+
+\bibitem{Nagano1966}
+T.~Nagano,
+\emph{Linear differential systems with singularities and an application to transitive Lie algebras},
+J. Math. Soc. Japan \textbf{18} (1966), no.~4, 398--404.
+
+\bibitem{OevelRagnisco1989}
+W.~Oevel and O.~Ragnisco,
+\emph{$R$-matrices and higher Poisson brackets for integrable systems},
+Physica A \textbf{161} (1989), no.~1, 181--220.
+
+\bibitem{RuddAsymmetric2026}
+T.~Rudd,
+\emph{Reversible obstructions and transverse stability in asymmetric pure-influence balance},
+Zenodo preprint (2026), \url{https://doi.org/10.5281/zenodo.25510250}.
+
+\bibitem{RuddStochastic2026}
+T.~Rudd,
+\emph{Stochastic collapse into social isolates in structural balance dynamics},
+Zenodo preprint (2026), \url{https://doi.org/10.5281/zenodo.25539202}.
+
+\bibitem{RuddHamiltonian2026}
+T.~Rudd,
+\emph{Global canonical Hamiltonian foliation and positive-measure quasi-periodicity in asymmetric structural balance},
+Zenodo preprint (2026), \url{https://doi.org/10.5281/zenodo.25545956}.
+
+\bibitem{Sussmann1973}
+H.~J. Sussmann,
+\emph{Orbits of families of vector fields and integrability of distributions},
+Trans. Amer. Math. Soc. \textbf{180} (1973), 171--188.
+
+\bibitem{Traag2013}
+V.~A. Traag, P.~Van~Dooren, and P.~De~Leenheer,
+\emph{Dynamical models explaining social balance and evolution of cooperation},
+PLOS ONE \textbf{8} (2013), no.~4, e60063.
+
+\bibitem{Weinstein1983}
+A.~Weinstein,
+\emph{The local structure of Poisson manifolds},
+J. Differential Geom. \textbf{18} (1983), no.~3, 523--557.
+
+\end{thebibliography}
+
+\end{document}
