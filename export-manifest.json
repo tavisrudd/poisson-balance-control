@@ -1,5 +1,5 @@
 {
-  "content_sha256": "c20bea41136801ca852288dbb669e23a8075c8471e9c00c8c965ad00b33882ed",
+  "content_sha256": "5676e8a298c30a378d2cb9fa1257450b198b4725f5c0d957fa3534174333122b",
   "excluded_path_count": 2,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,17 +52,17 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "317ffded210493eae7e7861bab9a0a47dc7ebe39006dad7514a7b50dbf151ef5",
+      "sha256": "7fc435b93ccdbc04d7d299802dd459c501b160f0bf3cd40c75ae4ed446e64a04",
       "source_blob": null
     },
     {
-      "bytes": 4655,
+      "bytes": 3400,
       "mode": "100644",
       "path": "README.md",
       "rewrites": [],
       "role": "support",
-      "sha256": "106632bedf4a8d36f6dcbbce446c96e7ddab718208cc4592f0dc0ae3e97ef026",
-      "source_blob": "39405e7642624a904cc6e549c6bbb462c01eaeb5"
+      "sha256": "525ef4feb8186c9fc235848bb9a4c707f204722dd31ad1affb8a575e0c33720f",
+      "source_blob": "8fd79919b9c145286a18bba70b999ce3c1936fd1"
     },
     {
       "bytes": 470,
@@ -101,31 +101,31 @@
       "source_blob": "c23717083a362e6d10127f63a60e830f574627f0"
     },
     {
-      "bytes": 539594,
+      "bytes": 537446,
       "mode": "100644",
       "path": "main.pdf",
       "rewrites": [],
       "role": "release-output",
-      "sha256": "f43c599526aa9bac1956cb30130937d86c1da096182cdab6c0e4cde06f064c99",
-      "source_blob": "c2d91e9750c4a9b93362ec2dd85d4681bce3d5fe"
+      "sha256": "1605332d67461df3ddecd693ae29014bf021a53471ffd79ec457cab81f623292",
+      "source_blob": "341e5148694c195b43a1a569cc2e41637831e656"
     },
     {
-      "bytes": 62642,
+      "bytes": 61493,
       "mode": "100644",
       "path": "main.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "92c00e788518c1a772f7b33c081824f70ac5de62284bc1e4cb36da626d102eae",
-      "source_blob": "efcdcff22480f91e2d15b2178e481b129b0c5f64"
+      "sha256": "e8a6cec7d0ee26984e5229fee375557dfbe6fcc5b3e233ad5964fad67131f0fa",
+      "source_blob": "bc8d7115061f2dbccd06328756d09bceb289939d"
     },
     {
-      "bytes": 37240,
+      "bytes": 41630,
       "mode": "100644",
       "path": "notation/symbols.tex",
       "rewrites": [],
       "role": "manuscript-source",
-      "sha256": "61e86d2787059c260a24341c2aad36884c4007352f96c8a174ecf0b57a4039a6",
-      "source_blob": "24a05e3bb003d1f5e74a2bd2842fc36e787b2ad3"
+      "sha256": "128e546fbe572457e9937e00646788e7292165484cb14a768b2097335eb234ad",
+      "source_blob": "026604f924a802cc6ec5ed23bd8478df1fcc3ade"
     },
     {
       "bytes": 5709,

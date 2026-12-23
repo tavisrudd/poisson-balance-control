@@ -25,11 +25,6 @@
   {Evolution time $t \in \R$ along trajectories of the controlled ODE or SDE.}
   {}
   {eq:controlled-ode}
-\ReaderSymbol{paper-start}{\Omega_A}
-  {Canonical leaf phase space}{Open manifold}
-  {The open canonical domain $\{(\theta,\rho) \in (\R/2\pi\Z)^n \times \R_{>0}^n : \det(C(\theta)A + S(\theta)) \ne 0\}$.}
-  {}
-  {prop:separable-symplectic}
 \ReaderSymbol{paper-start}{\off}
   {Off-diagonal projection}{Linear operator}
   {The projection $\off(M) = M - \diag(M_{11},\dots,M_{nn})$ zeroing the diagonal of an $n\times n$ matrix.}
@@ -88,11 +83,6 @@
   {}
   {thm:cubic-poisson}
 \ReaderAlias{paper-start}{\mathcal{D}}{\mathcal{D}_X,\mathcal{D}_{X_0}}
-\ReaderSymbol{paper-start}{\gl_n}
-  {General linear Lie algebra}{Lie algebra}
-  {The Lie algebra $\gl_n$ of all $n\times n$ matrices under the matrix commutator.}
-  {}
-  {sec:lit}
 \ReaderSymbol{paper-start}{m}
   {Half-dimension parameter}{Integer}
   {Half of an even network size $n = 2m \ge 4$.}
@@ -104,11 +94,6 @@
   {}
   {eq:single-edge-dist}
 \ReaderAlias{paper-start}{\mathcal{D}^{(i,j)}}{\mathcal{D}^{(1,2)},\mathcal{D}^{(i,j)}_X}
-\ReaderSymbol{paper-start}{U}
-  {Generic dense control matrix}{Matrix}
-  {A generic zero-diagonal matrix $U \in V$ used as a single dense actuator $u(t)U$ hitting all balanced cuts.}
-  {}
-  {sec:control}
 \ReaderSymbol{paper-start}{H_A}
   {Separable leaf Hamiltonian}{Real-analytic function}
   {The canonical $n$-DOF Hamiltonian $H_A(\theta,\rho) = T(\rho) + U_A(\theta)$ on $\Omega_A$, separable in $\rho$ and $\theta$.}
@@ -125,16 +110,21 @@
   {}
   {eq:sep-H}
 \ReaderAlias{paper-start}{U_A(\theta)}{U_A}
-\ReaderSymbol{paper-start}{D}
-  {Fréchet derivative operator}{Differential operator}
-  {The directional (Fréchet) derivative $DF(X)[G(X)]$ of a vector field $F$ along $G$.}
+\ReaderSymbol{paper-start}{i}
+  {Agent index}{Integer index}
+  {Row or agent index $1 \le i \le n$.}
   {}
-  {eq:ito-exact}
-\ReaderSymbol{paper-start}{r}
-  {Classical r-matrix}{Linear operator}
-  {A classical $r$-matrix solving the modified Yang--Baxter equation on $\gl_n$.}
+  {eq:ambient-space}
+\ReaderSymbol{paper-start}{j}
+  {Agent index}{Integer index}
+  {Column or agent index $1 \le j \le n$.}
   {}
-  {sec:lit}
+  {eq:controlled-ode}
+\ReaderSymbol{paper-start}{k}
+  {Summation index}{Integer index}
+  {Agent or summation index $1 \le k \le n$.}
+  {}
+  {eq:pi-def}
 \ReaderSymbol{paper-start}{\theta}
   {Canonical angle vector}{Vector}
   {Canonical angle coordinates $\theta = (\theta_1,\dots,\theta_n) \in (\R/2\pi\Z)^n$ on the leaf phase space $\Omega_A$.}
@@ -152,10 +142,11 @@
 \ReaderUse{sec:intro}{paper-start}{n}
 \ReaderUse{sec:intro}{paper-start}{N}
 \ReaderUse{sec:intro}{paper-start}{m}
+\ReaderUse{sec:intro}{paper-start}{i}
+\ReaderUse{sec:intro}{paper-start}{j}
 \ReaderUse{sec:intro}{paper-start}{V}
 \ReaderUse{sec:intro}{paper-start}{X}
 \ReaderUse{sec:intro}{paper-start}{t}
-\ReaderUse{sec:intro}{paper-start}{\Omega_A}
 \ReaderUse{sec:intro}{paper-start}{\off}
 \ReaderUse{sec:intro}{paper-start}{D(t)}
 \ReaderUse{sec:intro}{paper-start}{L(t)}
@@ -166,14 +157,27 @@
 \ReaderUse{sec:intro}{paper-start}{W_i}
 \ReaderUse{sec:intro}{paper-start}{\Pi}
 \ReaderUse{sec:intro}{paper-start}{\mathcal{D}}
-\ReaderUse{sec:intro}{paper-start}{\gl_n}
 \ReaderUse{sec:intro}{paper-start}{\mathcal{D}^{(i,j)}}
 \ReaderUse{sec:intro}{paper-start}{H_A}
 \ReaderUse{sec:intro}{paper-start}{T(\rho)}
 \ReaderUse{sec:intro}{paper-start}{U_A(\theta)}
 \ReaderUse{sec:intro}{paper-start}{\theta}
 \ReaderUse{sec:intro}{paper-start}{\rho}
-\ReaderUse{sec:intro}{paper-start}{r}
+\ReaderSymbol{sec:intro}{\gl_n}
+  {General linear Lie algebra}{Lie algebra}
+  {The Lie algebra $\gl_n$ of all $n\times n$ matrices under the matrix commutator.}
+  {}
+  {sec:lit}
+\ReaderSymbol{sec:intro}{\Omega_A}
+  {Canonical leaf phase space}{Open manifold}
+  {The open canonical domain $\{(\theta,\rho) \in (\R/2\pi\Z)^n \times \R_{>0}^n : \det(C(\theta)A + S(\theta)) \ne 0\}$.}
+  {}
+  {prop:separable-symplectic}
+\ReaderSymbol{sec:intro}{r}
+  {Classical r-matrix}{Linear operator}
+  {A classical $r$-matrix solving the modified Yang--Baxter equation on $\gl_n$.}
+  {}
+  {sec:lit}
 \ReaderSymbol{sec:intro}{\diag}
   {Diagonal matrix operator}{Map}
   {Constructs a diagonal matrix from entries or extracts the diagonal part of a square matrix.}
@@ -210,11 +214,6 @@
 \ReaderSymbol{sec:intro}{f}
   {Smooth test function}{Function}
   {A smooth scalar observable $f \in C^\infty(V)$ evaluated inside the cubic Poisson bracket $\Pi(df, dg)$.}
-  {}
-  {thm:cubic-poisson}
-\ReaderSymbol{sec:intro}{g}
-  {Smooth test function}{Function}
-  {A second smooth scalar observable $g \in C^\infty(V)$ evaluated inside the cubic Poisson bracket $\Pi(df, dg)$.}
   {}
   {thm:cubic-poisson}
 \ReaderSymbol{sec:intro}{\GL_n}
@@ -282,7 +281,7 @@
   {Locally bounded adapted volatility multiplying $V_k(X)\,dB_k$ in the diagonal SDE.}
   {}
   {eq:diag-sde}
-\ReaderAlias{sec:intro}{\sigma_k}{\sigma_k(t)}
+\ReaderAlias{sec:intro}{\sigma_k}{\sigma_k(t),\sigma_1,\sigma_n}
 \ReaderSymbol{sec:intro}{\tau_k}
   {Influence-rate noise amplitude}{Adapted process}
   {Locally bounded adapted volatility multiplying $W_k(X)\,d\tilde B_k$ in the diagonal SDE.}
@@ -380,6 +379,33 @@
   {Matrix-valued state variable in the unprojected matrix Riccati equation $\dot Y = A_0(t) + B_0(t)Y + YC_0(t) + YD_0(t)Y$.}
   {}
   {sec:lit}
+\ReaderSymbol{sec:intro}{a}
+  {Matrix row index}{Integer index}
+  {Off-diagonal matrix row index $1 \le a \le n$ ($a \ne b$).}
+  {}
+  {eq:coord-bracket}
+\ReaderSymbol{sec:intro}{b}
+  {Matrix column index}{Integer index}
+  {Off-diagonal matrix column index $1 \le b \le n$ ($a \ne b$).}
+  {}
+  {eq:coord-bracket}
+\ReaderSymbol{sec:intro}{\delta_{ij}}
+  {Kronecker delta}{Indicator}
+  {The Kronecker delta $\delta_{ij} = 1$ if $i = j$ and $0$ otherwise.}
+  {}
+  {eq:vw-brackets}
+\ReaderAlias{sec:intro}{\delta_{ij}}{\delta_{kc},\delta_{kd},\delta_{k1},\delta_{k2},\delta_{ak},\delta_{a1},\delta_{ka},\delta_{kb}}
+\ReaderSymbol{sec:intro}{df}
+  {Differential of observable}{Covector field}
+  {Exterior derivative $df \in T_X^* V$ of a smooth function $f \in C^\infty(V)$, identified with the zero-diagonal matrix $(df)_{ba} = \partial f/\partial X_{ab}$.}
+  {}
+  {eq:trace-bracket}
+\ReaderAlias{sec:intro}{df}{dg}
+\ReaderSymbol{sec:intro}{\nabla}
+  {Gradient operator}{Differential operator}
+  {The Euclidean gradient $\nabla U_A(\theta)$ with respect to the canonical angle vector $\theta$.}
+  {}
+  {prop:separable-symplectic}
 \ReaderSymbol{sec:intro}{A_0}
   {Riccati inhomogeneous term}{Matrix}
   {Time-varying matrix coefficient $A_0(t)$ in the unprojected matrix Riccati equation.}
@@ -405,6 +431,9 @@
 \ReaderUse{sec:poisson}{paper-start}{n}
 \ReaderUse{sec:poisson}{paper-start}{N}
 \ReaderUse{sec:poisson}{paper-start}{m}
+\ReaderUse{sec:poisson}{paper-start}{i}
+\ReaderUse{sec:poisson}{paper-start}{j}
+\ReaderUse{sec:poisson}{paper-start}{k}
 \ReaderUse{sec:poisson}{paper-start}{V}
 \ReaderUse{sec:poisson}{paper-start}{X}
 \ReaderUse{sec:poisson}{paper-start}{\off}
@@ -417,11 +446,15 @@
 \ReaderUse{sec:poisson}{paper-start}{\rho}
 \ReaderUse{sec:poisson}{sec:intro}{\diag}
 \ReaderUse{sec:poisson}{sec:intro}{\Phi_A}
-\ReaderUse{sec:poisson}{paper-start}{\Omega_A}
+\ReaderUse{sec:poisson}{sec:intro}{\Omega_A}
 \ReaderUse{sec:poisson}{sec:intro}{\omega}
 \ReaderUse{sec:poisson}{sec:intro}{A}
 \ReaderUse{sec:poisson}{sec:intro}{f}
-\ReaderUse{sec:poisson}{sec:intro}{g}
+\ReaderSymbol{sec:poisson}{g}
+  {Smooth test function}{Function}
+  {A second smooth scalar observable $g \in C^\infty(V)$ evaluated inside the cubic Poisson bracket $\Pi(df, dg)$.}
+  {}
+  {thm:cubic-poisson}
 \ReaderUse{sec:poisson}{sec:intro}{\GL_n}
 \ReaderUse{sec:poisson}{sec:intro}{\Lie_\R}
 \ReaderUse{sec:poisson}{sec:intro}{V^{\mathrm{reg}}}
@@ -429,6 +462,20 @@
 \ReaderUse{sec:poisson}{sec:intro}{M}
 \ReaderUse{sec:poisson}{sec:intro}{F}
 \ReaderUse{sec:poisson}{sec:intro}{T_X^*}
+\ReaderUse{sec:poisson}{sec:intro}{a}
+\ReaderUse{sec:poisson}{sec:intro}{b}
+\ReaderUse{sec:poisson}{sec:intro}{\delta_{ij}}
+\ReaderUse{sec:poisson}{sec:intro}{df}
+\ReaderSymbol{sec:poisson}{c}
+  {Second matrix row index}{Integer index}
+  {Off-diagonal matrix row index $1 \le c \le n$ ($c \ne d$) in the coordinate Poisson bracket $\{X_{ab}, X_{cd}\}_\Pi$.}
+  {}
+  {sec:poisson}
+\ReaderSymbol{sec:poisson}{d}
+  {Second matrix column index}{Integer index}
+  {Off-diagonal matrix column index $1 \le d \le n$ ($c \ne d$) in the coordinate Poisson bracket $\{X_{ab}, X_{cd}\}_\Pi$.}
+  {}
+  {sec:poisson}
 \ReaderSymbol{sec:poisson}{G}
   {Second vector field}{Vector field}
   {A smooth vector field $G$ on $V$ in the module Lie-bracket identity $[f(X)F, G] = f(X)[F, G] - G(f)F$.}
@@ -540,6 +587,9 @@
 \ReaderUse{sec:control}{paper-start}{n}
 \ReaderUse{sec:control}{paper-start}{N}
 \ReaderUse{sec:control}{paper-start}{m}
+\ReaderUse{sec:control}{paper-start}{i}
+\ReaderUse{sec:control}{paper-start}{j}
+\ReaderUse{sec:control}{paper-start}{k}
 \ReaderUse{sec:control}{paper-start}{V}
 \ReaderUse{sec:control}{paper-start}{X}
 \ReaderUse{sec:control}{paper-start}{t}
@@ -557,13 +607,30 @@
 \ReaderUse{sec:control}{paper-start}{W_i}
 \ReaderUse{sec:control}{paper-start}{\mathcal{D}}
 \ReaderUse{sec:control}{paper-start}{\mathcal{D}^{(i,j)}}
-\ReaderUse{sec:control}{paper-start}{U}
+\ReaderSymbol{sec:control}{U}
+  {Generic dense control matrix}{Matrix}
+  {A generic zero-diagonal matrix $U \in V$ used as a single dense actuator $u(t)U$ hitting all balanced cuts.}
+  {}
+  {sec:control}
 \ReaderUse{sec:control}{sec:intro}{V^{\mathrm{reg}}}
 \ReaderUse{sec:control}{sec:intro}{\mathcal{B}_0(S)}
 \ReaderUse{sec:control}{sec:intro}{c(S)}
 \ReaderUse{sec:control}{sec:intro}{R_{I_1 J_1, I_2 J_2}}
 \ReaderUse{sec:control}{sec:intro}{F}
+\ReaderUse{sec:control}{sec:intro}{a}
+\ReaderUse{sec:control}{sec:intro}{b}
+\ReaderUse{sec:control}{sec:intro}{\delta_{ij}}
 \ReaderUse{sec:control}{sec:poisson}{G}
+\ReaderSymbol{sec:control}{f}
+  {Module scalar coefficient}{Smooth function}
+  {Scalar polynomial or smooth function $f$ in the module Lie-bracket identity $[fF, G] = f[F, G] - G(f)F$.}
+  {}
+  {sec:control}
+\ReaderSymbol{sec:control}{s}
+  {Integration time variable}{Real scalar}
+  {Dummy time variable $s \in [0, t]$ inside the integral $\int_0^t \sum_k \ell_k(s)\,ds$.}
+  {}
+  {sec:control}
 \ReaderSymbol{sec:control}{T_*}
   {Putative leaf-exit time}{Real scalar}
   {Hypothetical first exit time $T_*$ from $\mathcal{L}_{X(0)}$ ruled out by Carathéodory uniqueness.}
@@ -605,6 +672,12 @@
 \ReaderUse{sec:sde}{paper-start}{n}
 \ReaderUse{sec:sde}{paper-start}{N}
 \ReaderUse{sec:sde}{paper-start}{m}
+\ReaderUse{sec:sde}{paper-start}{j}
+\ReaderUse{sec:sde}{paper-start}{k}
+\ReaderUse{sec:sde}{paper-start}{L(t)}
+\ReaderUse{sec:sde}{sec:intro}{a}
+\ReaderUse{sec:sde}{sec:intro}{b}
+\ReaderUse{sec:sde}{sec:intro}{\delta_{ij}}
 \ReaderUse{sec:sde}{paper-start}{V}
 \ReaderUse{sec:sde}{paper-start}{X}
 \ReaderUse{sec:sde}{paper-start}{t}
@@ -743,6 +816,31 @@
   {Shorthand for the conserved bipartition-determinant ratio $R = \det(X_{I_1 J_1})/\det(X_{I_2 J_2})$.}
   {}
   {sec:sde}
+\ReaderSymbol{sec:sde}{\alpha}
+  {Diffusion term index}{Integer index}
+  {Summation index $\alpha$ over independent driving Brownian motions $W_\alpha$ in the generic Itô--Stratonovich conversion.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{\nu}
+  {Frobenius cover index}{Positive integer}
+  {Countable open-cover index $\nu \ge 1$ indexing the nested Frobenius charts $O_\nu \Subset W_\nu \Subset U_\nu$.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{r}
+  {Stopping-time step index}{Nonnegative integer}
+  {Inductive step index $r \ge 0$ of the chart-exit stopping times $\sigma_r$.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{M}
+  {Finite subcover size}{Positive integer}
+  {Number of cover sets $O_1,\dots,O_M$ covering the compact trajectory segment $X([0,\sigma_\infty])$.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{s}
+  {Integration time variable}{Real scalar}
+  {Dummy time variable $s \in [0, t]$ inside the Doléans--Dade exponential and quadratic-variation integrals.}
+  {}
+  {sec:sde}
 \ReaderSymbol{sec:sde}{T_{X_0}}
   {Tangent space at initial point}{Vector space}
   {The tangent space $T_{X_0} V$ at $X_0 \in V$.}
@@ -752,6 +850,8 @@
 % sec:symplectic
 \ReaderUse{sec:symplectic}{paper-start}{n}
 \ReaderUse{sec:symplectic}{paper-start}{N}
+\ReaderUse{sec:symplectic}{paper-start}{i}
+\ReaderUse{sec:symplectic}{sec:intro}{\nabla}
 \ReaderUse{sec:symplectic}{paper-start}{V}
 \ReaderUse{sec:symplectic}{paper-start}{X}
 \ReaderUse{sec:symplectic}{paper-start}{t}
@@ -767,7 +867,7 @@
 \ReaderUse{sec:symplectic}{paper-start}{\rho}
 \ReaderUse{sec:symplectic}{sec:intro}{\diag}
 \ReaderUse{sec:symplectic}{sec:intro}{\Phi_A}
-\ReaderUse{sec:symplectic}{paper-start}{\Omega_A}
+\ReaderUse{sec:symplectic}{sec:intro}{\Omega_A}
 \ReaderUse{sec:symplectic}{sec:intro}{\omega}
 \ReaderUse{sec:symplectic}{sec:intro}{A}
 \ReaderUse{sec:symplectic}{sec:intro}{I}
@@ -829,6 +929,16 @@
   {}
   {sec:symplectic}
 \ReaderAlias{sec:symplectic}{d_k}{d_1,d_{s-1}}
+\ReaderSymbol{sec:symplectic}{r}
+  {Rational-chart momentum vector}{Vector}
+  {Conjugate rational-chart momentum vector $r = (r_1,\dots,r_n)$ in $H_A(q, r)$.}
+  {}
+  {sec:symplectic}
+\ReaderSymbol{sec:symplectic}{\iota_{X_H}}
+  {Interior product}{Differential operator}
+  {Contraction $\iota_{X_H}\omega = dH$ of the symplectic form $\omega$ with the Hamiltonian vector field $X_H$.}
+  {}
+  {sec:symplectic}
 \ReaderSymbol{sec:symplectic}{S_6}
   {Rational Cayley witness}{Matrix}
   {The $6\times 6$ rational Cayley witness from~\cite{RuddHamiltonian2026} used for the long-time integration benchmark.}
@@ -838,6 +948,9 @@
 % sec:conclusion
 \ReaderUse{sec:conclusion}{paper-start}{n}
 \ReaderUse{sec:conclusion}{paper-start}{N}
+\ReaderUse{sec:conclusion}{paper-start}{i}
+\ReaderUse{sec:conclusion}{paper-start}{j}
+\ReaderUse{sec:conclusion}{paper-start}{k}
 \ReaderUse{sec:conclusion}{paper-start}{V}
 \ReaderUse{sec:conclusion}{paper-start}{X}
 \ReaderUse{sec:conclusion}{paper-start}{V_i}
@@ -847,7 +960,7 @@
 \ReaderUse{sec:conclusion}{paper-start}{S}
 \ReaderUse{sec:conclusion}{paper-start}{u_{ij}(t)}
 \ReaderUse{sec:conclusion}{paper-start}{E_{ij}}
-\ReaderUse{sec:conclusion}{paper-start}{U}
+\ReaderUse{sec:conclusion}{sec:control}{U}
 \ReaderUse{sec:conclusion}{sec:intro}{c(S)}
 \ReaderUse{sec:conclusion}{sec:intro}{\Lie_\R}
 
