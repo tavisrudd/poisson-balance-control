@@ -125,18 +125,28 @@
   {}
   {eq:sep-H}
 \ReaderAlias{paper-start}{U_A(\theta)}{U_A}
+\ReaderSymbol{paper-start}{D}
+  {Fréchet derivative operator}{Differential operator}
+  {The directional (Fréchet) derivative $DF(X)[G(X)]$ of a vector field $F$ along $G$.}
+  {}
+  {eq:ito-exact}
+\ReaderSymbol{paper-start}{r}
+  {Classical r-matrix}{Linear operator}
+  {A classical $r$-matrix solving the modified Yang--Baxter equation on $\gl_n$.}
+  {}
+  {sec:lit}
 \ReaderSymbol{paper-start}{\theta}
   {Canonical angle vector}{Vector}
   {Canonical angle coordinates $\theta = (\theta_1,\dots,\theta_n) \in (\R/2\pi\Z)^n$ on the leaf phase space $\Omega_A$.}
   {}
   {prop:separable-symplectic}
-\ReaderAlias{paper-start}{\theta}{\theta_i,\theta_1,\theta_n,\theta_k}
+\ReaderAlias{paper-start}{\theta}{\theta_i,\theta_1,\theta_n,\theta_k,\theta_0}
 \ReaderSymbol{paper-start}{\rho}
   {Canonical momentum vector}{Vector}
   {Canonical positive momentum coordinates $\rho = (\rho_1,\dots,\rho_n) \in \R_{>0}^n$ on the leaf phase space $\Omega_A$.}
   {}
   {prop:separable-symplectic}
-\ReaderAlias{paper-start}{\rho}{\rho_i,\rho_k,\rho^{-1}}
+\ReaderAlias{paper-start}{\rho}{\rho_i,\rho_k,\rho^{-1},\rho_0,\rho_1^{-1},\rho_n^{-1}}
 
 % sec:intro
 \ReaderUse{sec:intro}{paper-start}{n}
@@ -163,6 +173,7 @@
 \ReaderUse{sec:intro}{paper-start}{U_A(\theta)}
 \ReaderUse{sec:intro}{paper-start}{\theta}
 \ReaderUse{sec:intro}{paper-start}{\rho}
+\ReaderUse{sec:intro}{paper-start}{r}
 \ReaderSymbol{sec:intro}{\diag}
   {Diagonal matrix operator}{Map}
   {Constructs a diagonal matrix from entries or extracts the diagonal part of a square matrix.}
@@ -259,13 +270,13 @@
   {Independent standard Brownian motion driving the diagonal scaling field $V_k(X)$ in the Itô SDE.}
   {}
   {eq:diag-sde}
-\ReaderAlias{sec:intro}{B_k}{B_n}
+\ReaderAlias{sec:intro}{B_k}{B_1,B_n,B}
 \ReaderSymbol{sec:intro}{\tilde B_k}
   {Influence-rate Brownian motion}{Stochastic process}
   {Independent standard Brownian motion driving the quadratic influence field $W_k(X)$ in the Itô SDE.}
   {}
   {eq:diag-sde}
-\ReaderAlias{sec:intro}{\tilde B_k}{\tilde B_1,\tilde B_n}
+\ReaderAlias{sec:intro}{\tilde B_k}{\tilde B_1,\tilde B_n,\tilde B}
 \ReaderSymbol{sec:intro}{\sigma_k}
   {Scaling noise amplitude}{Adapted process}
   {Locally bounded adapted volatility multiplying $V_k(X)\,dB_k$ in the diagonal SDE.}
@@ -304,14 +315,33 @@
   {Exact time-$h$ flow $(\theta,\rho) \mapsto (\theta - h\rho^{-1}, \rho)$ of the separable kinetic term $T(\rho)$.}
   {}
   {prop:separable-symplectic}
+\ReaderAlias{sec:intro}{\Phi_h^T}{\Phi_{d_{s-1} h}^T}
 \ReaderSymbol{sec:intro}{\Phi_h^U}
   {Explicit kick map}{Symplectomorphism}
   {Exact time-$h$ flow $(\theta,\rho) \mapsto (\theta, \rho - h\nabla U_A(\theta))$ of the separable potential term $U_A(\theta)$.}
   {}
   {prop:separable-symplectic}
+\ReaderAlias{sec:intro}{\Phi_h^U}{\Phi_{c_s h}^U,\Phi_{c_1 h}^U}
+\ReaderSymbol{sec:intro}{\Psi_h}
+  {Symmetric splitting step}{Symplectomorphism}
+  {One time-$h$ step $\Phi_{c_s h}^U \circ \Phi_{d_{s-1} h}^T \circ \cdots \circ \Phi_{c_1 h}^U$ of a symmetric composition integrator on $(\Omega_A, \omega)$.}
+  {}
+  {prop:separable-symplectic}
+\ReaderAlias{sec:intro}{\Psi_h}{\Psi_{-h},\Psi_h^{-1}}
 \ReaderSymbol{sec:intro}{h}
   {Integration step size}{Positive real}
   {Time step size $h > 0$ of the explicit symplectic splitting integrator.}
+  {}
+  {prop:separable-symplectic}
+\ReaderAlias{sec:intro}{h}{h^{-1}}
+\ReaderSymbol{sec:intro}{p}
+  {Integrator order}{Positive integer}
+  {Order of accuracy $p$ of a consistent symmetric splitting composition (e.g., $p=2$ for Störmer--Verlet, $p=4$ for Yoshida).}
+  {}
+  {prop:separable-symplectic}
+\ReaderSymbol{sec:intro}{C}
+  {Energy-error constant}{Positive real}
+  {Uniform constant $C > 0$ in the backward error analysis bound $|H_A(\theta_k,\rho_k) - H_A(\theta_0,\rho_0)| \le C h^p$.}
   {}
   {prop:separable-symplectic}
 \ReaderSymbol{sec:intro}{K}
@@ -319,6 +349,57 @@
   {A compact subset $K \subset \Omega_A$ on which sufficiently small step sizes $h > 0$ keep symplectic iterates inside $\Omega_A$.}
   {}
   {prop:separable-symplectic}
+\ReaderSymbol{sec:intro}{\tau}
+  {Local escape stopping time}{Stopping time}
+  {A positive stopping time $\tau > 0$ a.s.\ on which the transverse coordinate $z_j$ has strictly increasing quadratic variation.}
+  {}
+  {thm:stochastic-confinement}
+\ReaderSymbol{sec:intro}{M}
+  {Square matrix argument}{Matrix}
+  {An arbitrary real $n \times n$ matrix $M$ on which $\off(M)$ or $\langle df, M \rangle = \tr(df\,M)$ acts.}
+  {}
+  {sec:intro}
+\ReaderAlias{sec:intro}{M}{M_{11},M_{nn}}
+\ReaderSymbol{sec:intro}{F}
+  {Smooth vector field}{Vector field}
+  {A smooth vector field $F$ on $V$ in the Lie bracket convention $[F, G](X) = DG(X)[F(X)] - DF(X)[G(X)]$.}
+  {}
+  {sec:intro}
+\ReaderSymbol{sec:intro}{T_X^*}
+  {Cotangent space at appraisal matrix}{Dual vector space}
+  {The cotangent space $T_X^* V$ at $X \in V$, identified with zero-diagonal matrices via $(df)_{ba} = \partial f/\partial X_{ab}$.}
+  {}
+  {thm:cubic-poisson}
+\ReaderSymbol{sec:intro}{P_{\diag}}
+  {Diagonal projection on matrix algebra}{Linear operator}
+  {The projection onto diagonal matrices in $\gl_n$; the vanishing ideal of the diagonal in the function algebra is not a Poisson ideal of classical $r$-matrix brackets.}
+  {}
+  {sec:lit}
+\ReaderSymbol{sec:intro}{Y}
+  {Riccati matrix state}{Matrix}
+  {Matrix-valued state variable in the unprojected matrix Riccati equation $\dot Y = A_0(t) + B_0(t)Y + YC_0(t) + YD_0(t)Y$.}
+  {}
+  {sec:lit}
+\ReaderSymbol{sec:intro}{A_0}
+  {Riccati inhomogeneous term}{Matrix}
+  {Time-varying matrix coefficient $A_0(t)$ in the unprojected matrix Riccati equation.}
+  {}
+  {sec:lit}
+\ReaderSymbol{sec:intro}{B_0}
+  {Riccati left linear term}{Matrix}
+  {Time-varying left linear coefficient $B_0(t)$ in the unprojected matrix Riccati equation.}
+  {}
+  {sec:lit}
+\ReaderSymbol{sec:intro}{C_0}
+  {Riccati right linear term}{Matrix}
+  {Time-varying right linear coefficient $C_0(t)$ in the unprojected matrix Riccati equation.}
+  {}
+  {sec:lit}
+\ReaderSymbol{sec:intro}{D_0}
+  {Riccati quadratic term}{Matrix}
+  {Time-varying quadratic coefficient $D_0(t)$ in the unprojected matrix Riccati equation.}
+  {}
+  {sec:lit}
 
 % sec:poisson
 \ReaderUse{sec:poisson}{paper-start}{n}
@@ -345,6 +426,76 @@
 \ReaderUse{sec:poisson}{sec:intro}{\Lie_\R}
 \ReaderUse{sec:poisson}{sec:intro}{V^{\mathrm{reg}}}
 \ReaderUse{sec:poisson}{sec:intro}{R_{I_1 J_1, I_2 J_2}}
+\ReaderUse{sec:poisson}{sec:intro}{M}
+\ReaderUse{sec:poisson}{sec:intro}{F}
+\ReaderUse{sec:poisson}{sec:intro}{T_X^*}
+\ReaderSymbol{sec:poisson}{G}
+  {Second vector field}{Vector field}
+  {A smooth vector field $G$ on $V$ in the module Lie-bracket identity $[f(X)F, G] = f(X)[F, G] - G(f)F$.}
+  {}
+  {sec:poisson}
+\ReaderSymbol{sec:poisson}{r}
+  {Iterated bracket order}{Positive integer}
+  {Recursion index $r \ge 1$ of the iterated Lie-bracket family $Z_r = 2^{r-1}(X_{ij}X_{ji})^r(V_i - V_j)$.}
+  {}
+  {sec:poisson}
+\ReaderSymbol{sec:poisson}{D_\sigma}
+  {Cosine sign matrix}{Diagonal matrix}
+  {The diagonal sign matrix $D_\sigma = \diag(\operatorname{sgn}(\cos\theta_i))$ in the rational chart formula for $\Phi_A$.}
+  {}
+  {sec:poisson}
+\ReaderSymbol{sec:poisson}{D_p^{1/2}}
+  {Inverse-momentum scaling matrix}{Diagonal matrix}
+  {The diagonal scaling matrix $\diag(p_1^{1/2},\dots,p_n^{1/2})$ with $p_i = r_i^{-1}$ in the rational chart formula for $\Phi_A$.}
+  {}
+  {sec:poisson}
+\ReaderSymbol{sec:poisson}{p_i}
+  {Inverse rational-chart momentum}{Positive real}
+  {The reciprocal momentum $p_i = r_i^{-1} > 0$ appearing in $D_p^{1/2}$.}
+  {}
+  {sec:poisson}
+\ReaderSymbol{sec:poisson}{\Pi_{\mathrm{can}}}
+  {Canonical Darboux Poisson bivector}{Bivector field}
+  {The canonical Poisson bivector on $(\Omega_A, \omega)$ that pushes forward via $\Phi_A$ to $\Pi$.}
+  {}
+  {sec:poisson}
+\ReaderSymbol{sec:poisson}{\Phi_{X_0^{-1}}}
+  {Pointed semi-conjugacy}{Smooth map}
+  {The canonical semi-conjugacy with parameter $A = X_0^{-1}$, satisfying $\Phi_{X_0^{-1}}(0, \mathbf{1}) = X_0$.}
+  {}
+  {sec:poisson}
+\ReaderSymbol{sec:poisson}{a_k}
+  {Scaling-field relation coefficient}{Real scalar}
+  {Coefficient of $V_k$ in the unique linear relation $\sum_{k=1}^4(a_k V_k + b_k W_k) = 0$ at $X_4$ ($n=4$).}
+  {}
+  {sec:poisson}
+\ReaderAlias{sec:poisson}{a_k}{a_j}
+\ReaderSymbol{sec:poisson}{b_k}
+  {Influence-field relation coefficient}{Real scalar}
+  {Coefficient of $W_k$ in the unique linear relation $\sum_{k=1}^4(a_k V_k + b_k W_k) = 0$ at $X_4$ ($n=4$).}
+  {}
+  {sec:poisson}
+\ReaderAlias{sec:poisson}{b_k}{b_j}
+\ReaderSymbol{sec:poisson}{\alpha}
+  {Test covector at four agents}{Covector}
+  {An arbitrary covector $\alpha \in T_X^* V$ evaluated under the anchor map $\Pi^\sharp(\alpha)$ at $n=4$.}
+  {}
+  {sec:poisson}
+\ReaderSymbol{sec:poisson}{\xi_j}
+  {Scaling-field covector pairing}{Real scalar}
+  {The pairing $\xi_j = \alpha(V_j)$ appearing in $\Pi^\sharp(\alpha)$ at $n=4$.}
+  {}
+  {sec:poisson}
+\ReaderSymbol{sec:poisson}{\eta_j}
+  {Influence-field covector pairing}{Real scalar}
+  {The pairing $\eta_j = \alpha(W_j)$ appearing in $\Pi^\sharp(\alpha)$ at $n=4$.}
+  {}
+  {sec:poisson}
+\ReaderSymbol{sec:poisson}{v}
+  {Test tangent vector}{Vector}
+  {A tangent vector $v \in V$ tested for membership in $\im\Pi^\sharp$ via the $7\times 7$ minors of $[\Pi^\sharp \mid v]$ at $n=4$.}
+  {}
+  {sec:poisson}
 \ReaderSymbol{sec:poisson}{t}
   {Scalar test parameter}{Real scalar}
   {The real scalar parameter along the test line $X_{ij} = t$ used to separate the monomials $t^r$ in the infinite-dimensional Lie-algebra proof.}
@@ -411,6 +562,24 @@
 \ReaderUse{sec:control}{sec:intro}{\mathcal{B}_0(S)}
 \ReaderUse{sec:control}{sec:intro}{c(S)}
 \ReaderUse{sec:control}{sec:intro}{R_{I_1 J_1, I_2 J_2}}
+\ReaderUse{sec:control}{sec:intro}{F}
+\ReaderUse{sec:control}{sec:poisson}{G}
+\ReaderSymbol{sec:control}{T_*}
+  {Putative leaf-exit time}{Real scalar}
+  {Hypothetical first exit time $T_*$ from $\mathcal{L}_{X(0)}$ ruled out by Carathéodory uniqueness.}
+  {}
+  {sec:control}
+\ReaderSymbol{sec:control}{s_a}
+  {Balanced-state sign entry}{Real scalar}
+  {Agent sign entry $s_a$ in a structurally balanced rank-one matrix $X_{ab} = s_a s_b$ ($X_{IJ} = s_I s_J^T$).}
+  {}
+  {sec:control}
+\ReaderAlias{sec:control}{s_a}{s_b,s_I,s_J^T}
+\ReaderSymbol{sec:control}{u}
+  {Dense scalar control input}{Scalar control}
+  {Scalar control $u(t)$ multiplying the single dense actuator matrix $U \in V$ in $u(t)U$.}
+  {}
+  {sec:control}
 \ReaderSymbol{sec:control}{P_0}
   {Constant edge field}{Vector field}
   {The constant vector field $P_0(X) = E_{12}$ actuating directed edge $(1,2)$.}
@@ -434,6 +603,7 @@
 
 % sec:sde
 \ReaderUse{sec:sde}{paper-start}{n}
+\ReaderUse{sec:sde}{paper-start}{N}
 \ReaderUse{sec:sde}{paper-start}{m}
 \ReaderUse{sec:sde}{paper-start}{V}
 \ReaderUse{sec:sde}{paper-start}{X}
@@ -456,12 +626,128 @@
 \ReaderUse{sec:sde}{sec:intro}{\tau_k}
 \ReaderUse{sec:sde}{sec:intro}{\mathcal{L}_{X(0)}}
 \ReaderUse{sec:sde}{sec:intro}{\tau_{\mathrm{reg}}}
+\ReaderUse{sec:sde}{sec:intro}{\tau}
 \ReaderSymbol{sec:sde}{G}
   {Transverse diffusion field}{Vector field}
   {A continuous vector field $G : V \to V$ with $G(X_0) \notin \mathcal{D}_{X_0}$ driving noise transverse to the symplectic leaf.}
   {}
   {thm:stochastic-confinement}
-\ReaderAlias{sec:sde}{G}{G(X),G_z}
+\ReaderAlias{sec:sde}{G}{G(X)}
+\ReaderSymbol{sec:sde}{G_z}
+  {Transverse diffusion component}{Vector}
+  {The transverse $z$-coordinate component of $G(X)$ in a local Frobenius flat chart $(y, z)$ near $X_0$.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{D^2}
+  {Second Fréchet derivative}{Bilinear form}
+  {The second directional derivative (Hessian) $D^2 f[V_k, V_k]$ appearing in Itô's formula.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{g_\alpha}
+  {Generic SDE diffusion coefficient}{Vector field}
+  {Factorized diffusion coefficient $g_\alpha(t, X) = \eta_\alpha(t) G_\alpha(X)$ in the Itô--Stratonovich conversion.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{\eta_\alpha}
+  {Generic diffusion volatility}{Semimartingale}
+  {Continuous semimartingale scalar factor $\eta_\alpha(t)$ with $d\langle\eta_\alpha, W_\alpha\rangle = 0$.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{G_\alpha}
+  {Generic diffusion direction}{Vector field}
+  {Spatial vector field $G_\alpha(X)$ multiplied by $\eta_\alpha(t)$ in the generic SDE.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{W_\alpha}
+  {Generic driving Brownian motion}{Stochastic process}
+  {Independent standard Brownian motion driving the $\alpha$-th diffusion term $g_\alpha\,dW_\alpha$.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{\tilde L}
+  {Stratonovich-corrected scaling matrix}{Diagonal matrix}
+  {The diagonal matrix $\tilde L(t) = L(t) - \frac{1}{2}\diag(\sigma_1(t)^2,\dots,\sigma_n(t)^2)$ after Itô-to-Stratonovich conversion.}
+  {}
+  {eq:strat-sde}
+\ReaderSymbol{sec:sde}{U}
+  {Frobenius flat chart}{Open set}
+  {A local Frobenius coordinate chart $U$ with flat coordinates $(y, z)$ straightening the distribution $\mathcal{D}$.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{y}
+  {Leaf-tangent Frobenius coordinates}{Coordinate vector}
+  {Local coordinates $y = (y_1,\dots,y_d)$ tangent to the leaves of $\mathcal{D}$ on a Frobenius chart $U$.}
+  {}
+  {sec:sde}
+\ReaderAlias{sec:sde}{y}{y_1,y_d}
+\ReaderSymbol{sec:sde}{O_\nu}
+  {Inner Frobenius cover set}{Open set}
+  {An open set in the countable cover $\{O_\nu\}_{\nu=1}^\infty$ with $O_\nu \Subset W_\nu \Subset U_\nu$.}
+  {}
+  {sec:sde}
+\ReaderAlias{sec:sde}{O_\nu}{O_1,O_M,\overline O_\nu}
+\ReaderSymbol{sec:sde}{W_\nu}
+  {Intermediate Frobenius cover set}{Open set}
+  {An intermediate precompact open set $O_\nu \Subset W_\nu \Subset U_\nu$ controlling chart exit stopping times.}
+  {}
+  {sec:sde}
+\ReaderAlias{sec:sde}{W_\nu}{W_{\nu_r},\overline W_\nu}
+\ReaderSymbol{sec:sde}{U_\nu}
+  {Frobenius coordinate cube}{Open set}
+  {A Frobenius coordinate cube $U_\nu$ containing $\overline W_\nu$ in the countable open cover.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{\chi_\nu}
+  {Smooth chart cutoff}{Compactly supported function}
+  {A smooth cutoff function $\chi_\nu \in C_c^\infty(U_\nu)$ equal to $1$ on a neighborhood of $\overline W_\nu$.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{\sigma_r}
+  {Chart-exit stopping time}{Stopping time}
+  {Inductively defined stopping time $\sigma_{r+1} = \inf\{t \ge \sigma_r : X(t) \notin W_{\nu_r}\} \wedge \tau_{\mathrm{reg}} \wedge \tau_{\mathrm{exp}}$.}
+  {}
+  {sec:sde}
+\ReaderAlias{sec:sde}{\sigma_r}{\sigma_0,\sigma_{r+1},\sigma_\infty}
+\ReaderSymbol{sec:sde}{\nu_r}
+  {Active chart index}{Positive integer}
+  {Minimal cover index $\nu_r = \min\{\nu : X(\sigma_r) \in O_\nu\}$ at stopping time $\sigma_r$.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{C_1}
+  {Local Weinstein Casimir}{Smooth function}
+  {Local Weinstein Casimirs $C_1,\dots,C_6$ at $n=4$, where $C_1,\dots,C_5$ are the five determinant ratios and $C_6$ is the sixth Casimir of $\Pi$.}
+  {}
+  {sec:sde}
+\ReaderAlias{sec:sde}{C_1}{C_5,C_6}
+\ReaderSymbol{sec:sde}{v}
+  {Transverse leaf vector at four agents}{Vector}
+  {A vector $v \in \mathcal{D} \setminus \im\Pi^\sharp$ at $n=4$, which satisfies $v(C_6) \ne 0$.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{\sigma}
+  {First transverse departure time}{Stopping time}
+  {Stopping time $\sigma = \inf\{t \in (0,\tau] : z_j(t) \ne z_j(0)\}$, shown to satisfy $\sigma = 0$ a.s.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{q}
+  {Positive rational time threshold}{Rational number}
+  {Positive rational number $q \in \mathbb{Q}_{>0}$ used to test $\{\sigma > q\}$ by locality of quadratic variation.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{\varepsilon}
+  {Arbitrary positive time window}{Positive real}
+  {Arbitrary small positive time $\varepsilon > 0$ on which $z_j([0,\varepsilon])$ contains a nondegenerate interval.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{R}
+  {Bipartition-determinant ratio}{Rational function}
+  {Shorthand for the conserved bipartition-determinant ratio $R = \det(X_{I_1 J_1})/\det(X_{I_2 J_2})$.}
+  {}
+  {sec:sde}
+\ReaderSymbol{sec:sde}{T_{X_0}}
+  {Tangent space at initial point}{Vector space}
+  {The tangent space $T_{X_0} V$ at $X_0 \in V$.}
+  {}
+  {sec:sde}
 
 % sec:symplectic
 \ReaderUse{sec:symplectic}{paper-start}{n}
@@ -493,15 +779,18 @@
 \ReaderUse{sec:symplectic}{sec:intro}{S(\theta)}
 \ReaderUse{sec:symplectic}{sec:intro}{\Phi_h^T}
 \ReaderUse{sec:symplectic}{sec:intro}{\Phi_h^U}
+\ReaderUse{sec:symplectic}{sec:intro}{\Psi_h}
 \ReaderUse{sec:symplectic}{sec:intro}{h}
+\ReaderUse{sec:symplectic}{sec:intro}{p}
+\ReaderUse{sec:symplectic}{sec:intro}{C}
 \ReaderUse{sec:symplectic}{sec:intro}{K}
 \ReaderUse{sec:symplectic}{sec:intro}{\mathcal{L}_{X(0)}}
-\ReaderSymbol{sec:symplectic}{\Psi_h}
-  {Symmetric splitting step}{Symplectomorphism}
-  {One time-$h$ step $\Phi_{c_s h}^U \circ \Phi_{d_{s-1} h}^T \circ \cdots \circ \Phi_{c_1 h}^U$ of a symmetric composition integrator on $(\Omega_A, \omega)$.}
+\ReaderUse{sec:symplectic}{sec:poisson}{b_k}
+\ReaderSymbol{sec:symplectic}{H}
+  {Generic Hamiltonian function}{Smooth function}
+  {A smooth Hamiltonian function $H$ in the canonical relation $\iota_{X_H}\omega = dH$.}
   {}
   {sec:symplectic}
-\ReaderAlias{sec:symplectic}{\Psi_h}{\Psi_{-h},\Psi_h^{-1}}
 \ReaderSymbol{sec:symplectic}{X_T}
   {Kinetic Hamiltonian vector field}{Vector field}
   {The Hamiltonian vector field $X_T(\theta,\rho) = (-\rho^{-1}, 0)$ of $T(\rho)$ on $(\Omega_A, \omega)$, generating the explicit drift flow $\Phi_h^T$.}
