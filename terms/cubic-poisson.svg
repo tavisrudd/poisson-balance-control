@@ -1,9 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 130" role="img" aria-label="Regular symplectic foliation of V into 2n-dimensional leaves of Pi">
-  <rect x="10" y="10" width="240" height="110" rx="6" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.2"/>
-  <path d="M26 42 Q130 22 234 42" fill="none" stroke="#2c5f8a" stroke-width="2"/>
-  <path d="M26 68 Q130 48 234 68" fill="none" stroke="#a63d2f" stroke-width="2.2"/>
-  <path d="M26 94 Q130 74 234 94" fill="none" stroke="#2c5f8a" stroke-width="2"/>
-  <text x="130" y="25" text-anchor="middle" font-size="11" fill="currentColor">Ambient space V (dim n(n−1))</text>
-  <text x="130" y="61" text-anchor="middle" font-size="11" fill="#a63d2f">Symplectic leaf (dim 2n)</text>
-  <text x="130" y="112" text-anchor="middle" font-size="10" fill="currentColor" opacity=".72">Codimension n(n−3) Casimirs</text>
+  <style>
+    text { font-family: 'STIX Two Text', serif; font-size: 11px; fill: var(--ink); }
+    .muted { fill: var(--muted); font-size: 10px; }
+    .rust { fill: var(--rust); }
+  </style>
+  <rect x="10" y="10" width="240" height="110" rx="6" fill="none" stroke="var(--rule)" stroke-width="1.3"/>
+  <path d="M26 42 Q130 22 234 42" fill="none" stroke="var(--blue)" stroke-width="2"/>
+  <path d="M26 68 Q130 48 234 68" fill="none" stroke="var(--rust)" stroke-width="2.2"/>
+  <path d="M26 94 Q130 74 234 94" fill="none" stroke="var(--blue)" stroke-width="2"/>
+  <text x="130" y="25" text-anchor="middle">Ambient space V (dim n(n−1))</text>
+  <text x="130" y="61" text-anchor="middle" class="rust">Symplectic leaf (dim 2n)</text>
+  <text x="130" y="112" text-anchor="middle" class="muted">Codimension n(n−3) Casimirs</text>
 </svg>

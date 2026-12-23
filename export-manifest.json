@@ -1,5 +1,5 @@
 {
-  "content_sha256": "2f9f821a174263a1e2fe6c7d4336e58e385137ea679e2a9b53c78ada78a09403",
+  "content_sha256": "f967fe083f3b93e8f6b2688fb67eaa5d7ac14caf25d986c4e3fc205778090d13",
   "excluded_path_count": 2,
   "excluded_release_outputs": [],
   "excluded_symlinks": [],
@@ -52,7 +52,7 @@
       "mode": "100644",
       "path": "PROVENANCE.md",
       "role": "provenance",
-      "sha256": "7e71bc39c20d460b91822dce1696866bc6fb3cb4df785bc62c40686c86be8372",
+      "sha256": "01b3a37580465aeb094f1b23c259c487ae6107c839447f12c1dcd2539e7f98fb",
       "source_blob": null
     },
     {
@@ -146,22 +146,22 @@
       "source_blob": "c796ff84e2b0987f81e6293b1f1af315dfecd30e"
     },
     {
-      "bytes": 831,
+      "bytes": 1002,
       "mode": "100644",
       "path": "terms/balanced-cut.svg",
       "rewrites": [],
       "role": "figure",
-      "sha256": "bc414a599823bbefa42974fd3da4e5b01dbd4683c79d41d1ed46bfa7973f7650",
-      "source_blob": "818530fac61c75f55c7d07a4b1d134caadbb323f"
+      "sha256": "7feff76e32cfbc0c73c0b1c2058a2d6502a846c532c1debf3537a3b355ba7243",
+      "source_blob": "74c950105198566fd72dd990c3780d1b4d5a5323"
     },
     {
-      "bytes": 892,
+      "bytes": 987,
       "mode": "100644",
       "path": "terms/cubic-poisson.svg",
       "rewrites": [],
       "role": "figure",
-      "sha256": "04e70a01cfe96b23716ed05cf5728e3b222c5d39b74ec09be8b1c5f0eeeb4376",
-      "source_blob": "0befc76f30ac8033380cdb8c5541e45e0fc46699"
+      "sha256": "1231c6505900ce96d445e617f943a6ad11f215c19903c6f03451476186e471d4",
+      "source_blob": "c7b42ea5cadcc8aba3b646d87099a7b920c9d96a"
     },
     {
       "bytes": 152,
